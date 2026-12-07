@@ -1,0 +1,134 @@
+<?php
+
+use App\Http\Controllers\Admin\BookingController as AdminBookingController;
+use App\Http\Controllers\Admin\BukuController;
+use App\Http\Controllers\Admin\BukuTamuController;
+use App\Http\Controllers\Admin\ChatController as AdminChatController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\KategoriController;
+use App\Http\Controllers\Admin\LaporanController;
+use App\Http\Controllers\Admin\PengaturanController;
+use App\Http\Controllers\Admin\PengembalianController;
+use App\Http\Controllers\Admin\PinjamController;
+use App\Http\Controllers\Admin\WalkInController;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Member\BookingController;
+use App\Http\Controllers\Member\ChatController as MemberChatController;
+use App\Http\Controllers\Member\KeranjangController;
+use App\Http\Controllers\Member\MemberController;
+use App\Http\Controllers\Member\PerpanjanganController;
+use App\Http\Controllers\Member\PinjamController as MemberPinjamController;
+use App\Http\Controllers\Member\ReturnRequestController;
+use App\Http\Controllers\Member\UlasanController;
+use App\Http\Controllers\Member\WishlistController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', [MemberController::class, 'index'])->name('member.index')->middleware('isMember');
+Route::get('detail-buku/{buku}', [MemberController::class, 'detailBuku'])->name('member.detailBuku')->middleware('isMember');
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+    Route::get('/register', [AuthController::class, 'showRegistrationForm'])->name('register');
+    Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
+    Route::post('/register-member', [AuthController::class, 'register'])
+        ->name('registerMember')
+        ->middleware('throttle:5,1');
+    Route::post('/login-member', [AuthController::class, 'loginMember'])
+        ->name('member.loginMember')
+        ->middleware('throttle:login');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+});
+
+Route::middleware(['auth', 'isMember'])->name('member.')->group(function () {
+    Route::get('/profil', [MemberController::class, 'tampilProfil'])->name('profil');
+    Route::put('/profil', [MemberController::class, 'updateProfil'])->name('profil.update');
+    Route::get('/ganti-password', [MemberController::class, 'tampilGantiPassword'])->name('ganti-password');
+    Route::put('/ganti-password', [MemberController::class, 'updateGantiPassword'])->name('ganti-password.update');
+
+    Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+    Route::post('/keranjang/checkout', [KeranjangController::class, 'checkout'])->name('keranjang.checkout');
+    Route::post('/keranjang/{buku}', [KeranjangController::class, 'store'])->name('keranjang.store');
+    Route::delete('/keranjang/{buku}', [KeranjangController::class, 'destroy'])->name('keranjang.destroy');
+
+    Route::get('/booking', [BookingController::class, 'index'])->name('booking.index');
+    Route::get('/booking/{booking}/pdf', [BookingController::class, 'pdf'])->name('booking.pdf');
+    Route::get('/booking/{booking}', [BookingController::class, 'show'])->name('booking.show');
+
+    Route::get('/pinjam', [MemberPinjamController::class, 'index'])->name('pinjam.index');
+    Route::get('/riwayat-peminjaman', [MemberPinjamController::class, 'riwayat'])->name('pinjam.riwayat');
+    Route::post('/chat', [MemberChatController::class, 'store'])
+        ->name('chat.store')
+        ->middleware('throttle:10,1');
+    Route::get('/chat/unread', [MemberChatController::class, 'unreadCount'])->name('chat.unread');
+    Route::post('/chat/read', [MemberChatController::class, 'markRead'])->name('chat.read');
+    Route::post('/pinjam/{pinjamDetail}/pengembalian', [ReturnRequestController::class, 'store'])
+        ->name('pinjam.return-request');
+    Route::post('/pinjam/{pinjamDetail}/perpanjang', [PerpanjanganController::class, 'store'])
+        ->name('pinjam.perpanjang');
+    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist.index');
+    Route::post('/wishlist/{buku}/toggle', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
+    Route::post('/ulasan/{buku}', [UlasanController::class, 'store'])->name('ulasan.store');
+    Route::delete('/ulasan/{ulasan}', [UlasanController::class, 'destroy'])->name('ulasan.destroy');
+});
+
+Route::middleware(['auth', 'isAdmin'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+});
+
+Route::prefix('admin/master')->name('admin.master.')->middleware(['auth', 'isAdmin'])->group(function () {
+    Route::put('user/{user}/reset-password', [UserController::class, 'resetPassword'])
+        ->name('user.resetPassword');
+    Route::get('user/{user}/kartu', [UserController::class, 'cetakKartu'])->name('user.kartu');
+    Route::resource('user', UserController::class);
+    Route::resource('kategori', KategoriController::class);
+    Route::get('buku/{buku}/label', [BukuController::class, 'cetakLabel'])->name('buku.label');
+    Route::resource('buku', BukuController::class);
+});
+
+Route::prefix('admin/transaksi')->name('admin.transaksi.')->middleware(['auth', 'isAdmin'])->group(function () {
+    Route::get('booking', [AdminBookingController::class, 'index'])->name('booking.index');
+    Route::get('booking/{booking}', [AdminBookingController::class, 'show'])->name('booking.show');
+    Route::post('booking/{booking}/peminjaman', [PinjamController::class, 'store'])
+        ->name('peminjaman.store');
+    Route::get('pengembalian', [PengembalianController::class, 'index'])
+        ->name('pengembalian.index');
+    Route::post('pengembalian/{pinjamDetail}', [PengembalianController::class, 'store'])
+        ->name('pengembalian.store');
+    Route::get('chat', [AdminChatController::class, 'index'])->name('chat.index');
+    Route::get('chat/unread', [AdminChatController::class, 'unreadCount'])->name('chat.unread');
+    Route::get('chat/{member}', [AdminChatController::class, 'show'])->name('chat.show');
+    Route::post('chat/{member}', [AdminChatController::class, 'store'])
+        ->name('chat.store')
+        ->middleware('throttle:10,1');
+    Route::get('laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('laporan/pdf', [LaporanController::class, 'exportPdf'])->name('laporan.pdf');
+    Route::get('laporan/excel', [LaporanController::class, 'exportExcel'])->name('laporan.excel');
+    Route::get('walkin', [WalkInController::class, 'create'])->name('walkin.create');
+    Route::post('walkin', [WalkInController::class, 'store'])->name('walkin.store');
+    Route::get('buku-tamu', [BukuTamuController::class, 'index'])->name('buku-tamu.index');
+    Route::post('buku-tamu', [BukuTamuController::class, 'store'])->name('buku-tamu.store');
+});
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'isAdmin'])->group(function () {
+    Route::get('pengaturan', [PengaturanController::class, 'index'])->name('pengaturan.index');
+    Route::put('pengaturan', [PengaturanController::class, 'update'])->name('pengaturan.update');
+});
+
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'isAdmin'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard');
+
+    Route::get('/profil', [DashboardController::class, 'tampilProfil'])
+        ->name('profil');
+    Route::put('/profil', [DashboardController::class, 'updateProfil']);
+
+    Route::get('/ganti-password', [DashboardController::class, 'tampilGantiPassword'])->name('ganti-password');
+    Route::post('/ganti-password', [DashboardController::class, 'updateGantiPassword']);
+});
+
+
