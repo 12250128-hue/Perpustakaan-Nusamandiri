@@ -12,7 +12,7 @@
         }
     </script>
  
-    <title>E-Library UNM | @yield('title')</title> 
+    <title>Perpustakaan Setara Nusa | @yield('title')</title> 
  
     <!-- Theme style --> 
     <link rel="stylesheet" href="{{ asset('assets/dist/css/adminlte.min.css') }}"> 

@@ -18,7 +18,7 @@ class ReminderJatuhTempoMail extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Pengingat: Batas Waktu Pengembalian Buku — E-Library UNM',
+            subject: 'Pengingat: Batas Waktu Pengembalian Buku — Perpustakaan Setara Nusa',
         );
     }
 

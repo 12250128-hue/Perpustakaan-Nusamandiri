@@ -19,7 +19,7 @@
 <body>
     <div class="card">
         <div class="header">
-            <h2>E-Library UNM</h2>
+            <h2>Perpustakaan Setara Nusa</h2>
             <p style="margin: 4px 0 0; font-size: 13px;">Pengingat Batas Waktu Pengembalian Buku</p>
         </div>
         <div class="body">
@@ -50,13 +50,13 @@
             </table>
 
             <div class="info-box">
-                💡 <strong>Tips:</strong> Anda dapat memperpanjang masa pinjam secara mandiri melalui menu <em>Sedang Pinjam</em> di situs E-Library UNM sebelum batas waktu berakhir, atau segera kembalikan buku ke meja perpustakaan untuk menghindari sanksi denda.
+                💡 <strong>Tips:</strong> Anda dapat memperpanjang masa pinjam secara mandiri melalui menu <em>Sedang Pinjam</em> di situs Perpustakaan Setara Nusa sebelum batas waktu berakhir, atau segera kembalikan buku ke meja perpustakaan untuk menghindari sanksi denda.
             </div>
 
             <p style="margin-top: 24px;">Terima kasih atas kerja sama Anda dalam menjaga dan merawat koleksi perpustakaan.</p>
         </div>
         <div class="footer">
-            Email ini dikirim secara otomatis oleh Sistem Informasi Perpustakaan E-Library UNM.
+            Email ini dikirim secara otomatis oleh Sistem Informasi Perpustakaan Setara Nusa.
         </div>
     </div>
 </body>

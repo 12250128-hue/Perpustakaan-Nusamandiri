@@ -12,7 +12,7 @@
         }
     </script>
  
-    <title>E-Library UNM | @yield('title')</title> 
+    <title>Perpustakaan Setara Nusa | @yield('title')</title> 
  
     <!-- Font Awesome Icons --> 
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome-free/css/all.min.css') }}"> 

@@ -95,7 +95,7 @@
 </head>
 <body>
     <div class="label-wrap">
-        <div class="lib-title">📚 E-LIBRARY UNM</div>
+        <div class="lib-title">📚 Perpustakaan Setara Nusa</div>
         <div class="book-title">{{ \Illuminate\Support\Str::limit($buku->judul_buku, 38) }}</div>
         <div class="author">{{ $buku->pengarang ?: '-' }}</div>
         <div class="meta-info">ISBN: {{ $buku->isbn ?: '-' }} &bull; Thn: {{ $buku->tahun_terbit ?: '-' }}</div>

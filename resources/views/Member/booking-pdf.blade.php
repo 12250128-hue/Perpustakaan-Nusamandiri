@@ -137,7 +137,7 @@
     </table>
 
     <div class="footer">
-        <strong>E-Library UNM</strong><br>
+        <strong>Perpustakaan Setara Nusa</strong><br>
         Universitas Nusa Mandiri
     </div>
 </body>

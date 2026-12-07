@@ -26,7 +26,7 @@
 
     <div class="header">
         <h1>LAPORAN PEMINJAMAN BUKU</h1>
-        <p>E-Library UNM — Universitas Negeri Makassar</p>
+        <p>Perpustakaan Setara Nusa — Universitas Nusa Mandiri</p>
     </div>
 
     <div class="meta">
@@ -99,7 +99,7 @@
     </div>
 
     <div class="footer">
-        Dokumen ini digenerate secara otomatis oleh sistem E-Library UNM.
+        Dokumen ini digenerate secara otomatis oleh sistem Perpustakaan Setara Nusa.
     </div>
 
 </body>

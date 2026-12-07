@@ -43,12 +43,12 @@
             display: block;
         }
         .lib-brand {
-            font-size: 6.5pt;
+            font-size: 5.5pt;
             font-weight: bold;
             line-height: 1.2;
             color: #ffffff;
             text-transform: uppercase;
-            letter-spacing: 0.3pt;
+            letter-spacing: 0.2pt;
         }
         .badge-status {
             display: inline-block;
@@ -140,7 +140,7 @@
                 @else
                     <img class="avatar-img" src="{{ public_path('assets/dist/img/user2-160x160.jpg') }}" alt="Foto">
                 @endif
-                <div class="lib-brand">E-Library<br>UNM</div>
+                <div class="lib-brand">Perpustakaan<br>Setara Nusa</div>
                 <div class="badge-status">ANGGOTA</div>
             </td>
             <td class="right-col">

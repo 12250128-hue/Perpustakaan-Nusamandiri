@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand navbar-dark bg-dark sticky-top"> 
     <div class="container"> 
-        <a class="navbar-brand" href="{{ url('/') }}">E-Library <b>UNM</b></a> 
+        <a class="navbar-brand" href="{{ url('/') }}">Perpustakaan <b>Setara Nusa</b></a> 
         <button class="navbar-toggler" type="button" data-toggle="collapse" data
 target="#navbarsExample02" aria-controls="navbarsExample02" aria-expanded="false" 
 aria-label="Toggle navigation"> 

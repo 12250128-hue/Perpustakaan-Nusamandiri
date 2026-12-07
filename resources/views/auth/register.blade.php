@@ -10,7 +10,7 @@
             document.documentElement.dataset.theme = savedTheme;
         }
     </script>
-    <title>E-Library UNM | Registrasi Anggota</title>
+    <title>Perpustakaan Setara Nusa | Registrasi Anggota</title>
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/dist/css/adminlte.min.css') }}">
@@ -25,7 +25,7 @@
     </button>
     <div class="register-box">
         <div class="register-logo">
-            E-LIBRARY <b>UNM</b>
+            Perpustakaan <b>Setara Nusa</b>
         </div>
 
         <div class="card">
