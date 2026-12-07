@@ -24,7 +24,15 @@ use App\Http\Controllers\Member\WishlistController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/Katalog_Buku');
+Route::get('/', function () {
+    if (auth()->check()) {
+        return (int) auth()->user()->role_id === 1
+            ? redirect()->route('admin.dashboard')
+            : redirect()->route('member.index');
+    }
+
+    return redirect()->route('login');
+});
 Route::get('/Katalog_Buku', [MemberController::class, 'index'])->name('member.index')->middleware('isMember');
 Route::get('detail-buku/{buku}', [MemberController::class, 'detailBuku'])->name('member.detailBuku')->middleware('isMember');
 Route::redirect('/Login', '/login');

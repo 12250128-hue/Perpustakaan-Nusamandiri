@@ -57,7 +57,7 @@ class AuthController extends Controller
             return response()->json(['success' => $successMessage]);
         }
 
-        return redirect()->route('member.index')->with('success', $successMessage);
+        return redirect()->route('login')->with('success', $successMessage);
     }
 
     public function login(Request $request): RedirectResponse
@@ -73,17 +73,21 @@ class AuthController extends Controller
                 ->onlyInput('email');
         }
 
-        if ((int) $request->user()->role_id !== 1) {
+        if (! in_array((int) $request->user()->role_id, [1, 2], true)) {
             Auth::logout();
 
             return back()
-                ->withErrors(['email' => 'Halaman login ini hanya untuk Admin. Silakan login melalui Katalog Buku.'])
+                ->withErrors(['email' => 'Email atau password salah, atau akun tidak aktif.'])
                 ->onlyInput('email');
         }
 
         $request->session()->regenerate();
 
-        return redirect()->route('admin.dashboard');
+        $destination = (int) $request->user()->role_id === 1
+            ? route('admin.dashboard')
+            : route('member.index');
+
+        return redirect($destination);
     }
 
     public function loginMember(Request $request): JsonResponse

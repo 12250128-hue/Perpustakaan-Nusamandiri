@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/dist/css/adminlte.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/dist/css/elibrary-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/dist/css/elibrary-theme.css') }}?v={{ filemtime(public_path('assets/dist/css/elibrary-theme.css')) }}">
 </head>
 
 <body class="hold-transition login-page">
@@ -38,7 +38,7 @@
 
         <div class="card">
             <div class="card-body login-card-body">
-                <p class="login-box-msg text-bold">Login Admin</p>
+                <p class="login-box-msg text-bold">Masuk ke akun Anda</p>
 
                 @if ($errors->any())
                     <div class="alert alert-danger" role="alert">
@@ -99,7 +99,8 @@
                     </div>
                 </form>
 
-                <a href="{{ route('member.index') }}" class="d-block text-center mt-3">Kembali ke katalog</a>
+                <a href="{{ route('register') }}" class="d-block text-center mt-3">Belum punya akun? Daftar di sini</a>
+                <a href="{{ route('member.index') }}" class="d-block text-center">Lihat Katalog Buku</a>
             </div>
         </div>
     </div>

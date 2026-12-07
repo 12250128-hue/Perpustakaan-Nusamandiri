@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/dist/css/adminlte.min.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/dist/css/elibrary-theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/dist/css/elibrary-theme.css') }}?v={{ filemtime(public_path('assets/dist/css/elibrary-theme.css')) }}">
 </head>
 
 <body class="hold-transition register-page">
@@ -149,7 +149,7 @@
                     </button>
                 </form>
 
-                <a href="{{ route('member.index') }}#loginModal" class="d-block text-center mt-3">Sudah punya akun? Masuk</a>
+                <a href="{{ route('login') }}" class="d-block text-center mt-3">Sudah punya akun? Masuk</a>
                 <a href="{{ route('member.index') }}" class="d-block text-center">Kembali ke katalog</a>
             </div>
         </div>
