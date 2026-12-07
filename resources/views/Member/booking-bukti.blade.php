@@ -76,7 +76,9 @@
                 </div>
 
                 <footer class="receipt-footer">
-                    <strong>Perpustakaan Setara Nusa</strong><br>
+                    <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
+                        class="d-block mx-auto mb-2" style="width: 48px; height: 48px;">
+                    <strong>Perpustakaan<br><span style="white-space: nowrap;">Setara Nusa</span></strong><br>
                     Universitas Nusa Mandiri
                 </footer>
             </div>

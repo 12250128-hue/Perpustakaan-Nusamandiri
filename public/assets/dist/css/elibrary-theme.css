@@ -563,3 +563,42 @@ html[data-theme="dark"] .alert-danger {
     color: #fecaca !important;
 }
 
+.brand-link.elib-brand-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.9rem 0.75rem;
+    white-space: normal;
+}
+
+.brand-link.elib-brand-stack .brand-image {
+    float: none;
+    margin: 0 0 0.45rem 0;
+    width: 52px;
+    height: 52px;
+    max-height: none;
+}
+
+.brand-link.elib-brand-stack .brand-text {
+    display: block;
+    font-size: 0.95rem;
+    line-height: 1.25;
+}
+
+.brand-link.elib-brand-stack .brand-nowrap {
+    display: block;
+    white-space: nowrap;
+}
+
+body.sidebar-collapse .main-sidebar:not(:hover) .brand-link.elib-brand-stack {
+    padding: 0.65rem 0.5rem;
+}
+
+body.sidebar-collapse .main-sidebar:not(:hover) .brand-link.elib-brand-stack .brand-image {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 0;
+}
+

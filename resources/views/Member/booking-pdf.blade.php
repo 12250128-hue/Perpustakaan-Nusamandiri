@@ -137,7 +137,9 @@
     </table>
 
     <div class="footer">
-        <strong>Perpustakaan Setara Nusa</strong><br>
+        <img src="{{ public_path('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
+            style="width: 42px; height: 42px; display: block; margin: 0 auto 6px;">
+        <strong>Perpustakaan<br><span style="white-space: nowrap;">Setara Nusa</span></strong><br>
         Universitas Nusa Mandiri
     </div>
 </body>

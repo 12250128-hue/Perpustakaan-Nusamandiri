@@ -1,6 +1,11 @@
 <nav class="navbar navbar-expand navbar-dark bg-dark sticky-top"> 
     <div class="container"> 
-        <a class="navbar-brand" href="{{ url('/') }}">Perpustakaan <b>Setara Nusa</b></a> 
+        <a class="navbar-brand d-inline-flex flex-column align-items-center text-center py-1" href="{{ url('/') }}" style="line-height: 1.15;">
+            <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
+                class="mb-1" style="width: 34px; height: 34px;">
+            <span style="font-size: 0.78rem; font-weight: 400;">Perpustakaan</span>
+            <b class="text-nowrap" style="font-size: 0.85rem; white-space: nowrap;">Setara Nusa</b>
+        </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data
 target="#navbarsExample02" aria-controls="navbarsExample02" aria-expanded="false" 
 aria-label="Toggle navigation"> 

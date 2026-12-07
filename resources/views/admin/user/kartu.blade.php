@@ -35,12 +35,18 @@
             padding: 5pt 3pt;
         }
         .avatar-img {
-            width: 44pt;
-            height: 44pt;
-            border-radius: 22pt;
-            border: 2px solid #ffffff;
+            width: 36pt;
+            height: 36pt;
+            border-radius: 18pt;
+            border: 1.5px solid #ffffff;
             margin: 0 auto 3pt auto;
             display: block;
+        }
+        .lib-logo {
+            width: 20pt;
+            height: 20pt;
+            display: block;
+            margin: 0 auto 2pt auto;
         }
         .lib-brand {
             font-size: 5.5pt;
@@ -140,7 +146,8 @@
                 @else
                     <img class="avatar-img" src="{{ public_path('assets/dist/img/user2-160x160.jpg') }}" alt="Foto">
                 @endif
-                <div class="lib-brand">Perpustakaan<br>Setara Nusa</div>
+                <img class="lib-logo" src="{{ public_path('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo">
+                <div class="lib-brand">Perpustakaan<br><span style="white-space: nowrap;">Setara Nusa</span></div>
                 <div class="badge-status">ANGGOTA</div>
             </td>
             <td class="right-col">

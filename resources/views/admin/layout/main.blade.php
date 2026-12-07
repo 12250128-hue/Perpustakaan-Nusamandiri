@@ -12,7 +12,8 @@
         }
     </script>
  
-    <title>Perpustakaan Setara Nusa | @yield('title')</title> 
+    <title>Perpustakaan Setara Nusa | @yield('title')</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/dist/img/logo-setara-nusa.png') }}">
  
     <!-- Font Awesome Icons --> 
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome-free/css/all.min.css') }}"> 

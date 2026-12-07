@@ -19,7 +19,9 @@
 <body>
     <div class="card">
         <div class="header">
-            <h2>Perpustakaan Setara Nusa</h2>
+            <img src="{{ isset($message) ? $message->embed(public_path('assets/dist/img/logo-setara-nusa.png')) : asset('assets/dist/img/logo-setara-nusa.png') }}"
+                alt="Logo Perpustakaan Setara Nusa" style="width: 52px; height: 52px; display: block; margin: 0 auto 8px;">
+            <h2 style="line-height: 1.25;">Perpustakaan<br><span style="white-space: nowrap;">Setara Nusa</span></h2>
             <p style="margin: 4px 0 0; font-size: 13px;">Pengingat Batas Waktu Pengembalian Buku</p>
         </div>
         <div class="body">

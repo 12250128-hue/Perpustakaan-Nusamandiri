@@ -25,8 +25,10 @@
 <body>
 
     <div class="header">
+        <img src="{{ public_path('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
+            style="width: 44px; height: 44px; display: block; margin: 0 auto 6px;">
         <h1>LAPORAN PEMINJAMAN BUKU</h1>
-        <p>Perpustakaan Setara Nusa — Universitas Nusa Mandiri</p>
+        <p style="line-height: 1.35;">Perpustakaan<br><span style="white-space: nowrap;">Setara Nusa</span> — Universitas Nusa Mandiri</p>
     </div>
 
     <div class="meta">

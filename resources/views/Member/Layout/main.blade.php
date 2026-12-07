@@ -12,7 +12,8 @@
         }
     </script>
  
-    <title>Perpustakaan Setara Nusa | @yield('title')</title> 
+    <title>Perpustakaan Setara Nusa | @yield('title')</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/dist/img/logo-setara-nusa.png') }}">
  
     <!-- Theme style --> 
     <link rel="stylesheet" href="{{ asset('assets/dist/css/adminlte.min.css') }}"> 

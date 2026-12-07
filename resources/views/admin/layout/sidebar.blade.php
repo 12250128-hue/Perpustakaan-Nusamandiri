@@ -1,8 +1,11 @@
 <!-- Brand Logo --> 
-<a href="index3.html" class="brand-link"> 
-    <img src="{{ asset('assets/dist/img/AdminLTELogo.png') }}" alt="AdminLTE Logo" 
-        class="brand-image img-circle elevation-3" style="opacity: .8"> 
-    <span class="brand-text font-weight-light" style="font-size: 0.95rem;">Perpustakaan Setara Nusa</span> 
+<a href="{{ route('admin.dashboard') }}" class="brand-link elib-brand-stack"> 
+    <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa" 
+        class="brand-image img-circle elevation-3"> 
+    <span class="brand-text font-weight-light">
+        Perpustakaan
+        <strong class="brand-nowrap">Setara Nusa</strong>
+    </span> 
 </a> 
  
 <!-- Sidebar --> 

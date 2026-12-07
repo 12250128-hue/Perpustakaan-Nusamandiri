@@ -95,7 +95,11 @@
 </head>
 <body>
     <div class="label-wrap">
-        <div class="lib-title">📚 Perpustakaan Setara Nusa</div>
+        <div class="lib-title">
+            <img src="{{ public_path('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
+                style="width: 24pt; height: 24pt; display: block; margin: 0 auto 2pt;">
+            Perpustakaan<br><span style="white-space: nowrap;">Setara Nusa</span>
+        </div>
         <div class="book-title">{{ \Illuminate\Support\Str::limit($buku->judul_buku, 38) }}</div>
         <div class="author">{{ $buku->pengarang ?: '-' }}</div>
         <div class="meta-info">ISBN: {{ $buku->isbn ?: '-' }} &bull; Thn: {{ $buku->tahun_terbit ?: '-' }}</div>

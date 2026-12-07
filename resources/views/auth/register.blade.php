@@ -11,6 +11,7 @@
         }
     </script>
     <title>Perpustakaan Setara Nusa | Registrasi Anggota</title>
+    <link rel="icon" type="image/png" href="{{ asset('assets/dist/img/logo-setara-nusa.png') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/fontawesome-free/css/all.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/plugins/icheck-bootstrap/icheck-bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/dist/css/adminlte.min.css') }}">
@@ -25,7 +26,10 @@
     </button>
     <div class="register-box">
         <div class="register-logo">
-            Perpustakaan <b>Setara Nusa</b>
+            <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
+                class="d-block mx-auto mb-2" style="width: 80px; height: 80px;">
+            <span class="d-block" style="line-height: 1.2;">Perpustakaan</span>
+            <b class="d-block text-nowrap" style="line-height: 1.2; white-space: nowrap;">Setara Nusa</b>
         </div>
 
         <div class="card">
