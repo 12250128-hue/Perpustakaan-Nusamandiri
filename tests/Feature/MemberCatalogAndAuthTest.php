@@ -101,8 +101,10 @@ class MemberCatalogAndAuthTest extends TestCase
         $response->assertOk();
         $response->assertSee('action="'.route('login').'"', false);
         $response->assertSee('name="_token"', false);
-        $response->assertSee('Masuk ke akun Anda');
-        $response->assertSee('href="'.route('register').'"', false);
+        $response->assertSee('Login Admin');
+        $response->assertSee('href="'.route('member.index').'"', false);
+
+        $this->get('/Login')->assertRedirect('/login');
     }
 
     public function test_registration_page_displays_a_working_registration_form(): void
@@ -127,7 +129,7 @@ class MemberCatalogAndAuthTest extends TestCase
             'is_active' => false,
         ]);
 
-        $response->assertRedirect(route('login'));
+        $response->assertRedirect(route('member.index'));
         $response->assertSessionHas('success', 'Registrasi berhasil. Silakan masuk menggunakan akun Anda.');
         $this->assertGuest();
         $this->assertDatabaseHas('users', [
@@ -252,17 +254,18 @@ class MemberCatalogAndAuthTest extends TestCase
         $this->assertDatabaseCount('users', 0);
     }
 
-    public function test_member_can_log_in_and_is_redirected_to_the_catalog(): void
+    public function test_member_cannot_log_in_through_the_admin_login_page(): void
     {
         $member = $this->createUser(2);
 
-        $response = $this->post(route('login'), [
+        $response = $this->from(route('login'))->post(route('login'), [
             'email' => $member->email,
             'password' => 'password',
         ]);
 
-        $response->assertRedirect(route('member.index'));
-        $this->assertAuthenticatedAs($member);
+        $response->assertRedirect(route('login'));
+        $response->assertSessionHasErrors('email');
+        $this->assertGuest();
     }
 
     public function test_member_can_log_in_from_the_catalog_modal_endpoint(): void
@@ -282,7 +285,7 @@ class MemberCatalogAndAuthTest extends TestCase
         $this->assertAuthenticatedAs($member);
     }
 
-    public function test_admin_cannot_log_in_through_the_member_modal_endpoint(): void
+    public function test_admin_can_log_in_through_the_catalog_modal_endpoint_and_is_redirected_to_admin_dashboard(): void
     {
         $admin = $this->createUser(1);
 
@@ -291,9 +294,12 @@ class MemberCatalogAndAuthTest extends TestCase
             'password' => 'password',
         ]);
 
-        $response->assertUnprocessable()
-            ->assertJsonPath('errors.email.0', 'Email atau password salah, atau akun anggota tidak aktif.');
-        $this->assertGuest();
+        $response->assertOk()
+            ->assertJson([
+                'success' => 'Berhasil login.',
+                'redirect' => route('admin.dashboard'),
+            ]);
+        $this->assertAuthenticatedAs($admin);
     }
 
     public function test_admin_can_log_in_and_is_redirected_to_the_admin_dashboard(): void

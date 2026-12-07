@@ -26,15 +26,19 @@
     </button>
     <div class="login-box">
         <div class="login-logo">
-            <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
-                class="d-block mx-auto mb-2" style="width: 80px; height: 80px;">
-            <span class="d-block" style="line-height: 1.2;">Perpustakaan</span>
-            <b class="d-block text-nowrap" style="line-height: 1.2; white-space: nowrap;">Setara Nusa</b>
+            <div class="d-inline-flex align-items-center text-left">
+                <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
+                    class="mr-3" style="width: 72px; height: 72px;">
+                <span style="line-height: 1.15;">
+                    <span class="d-block" style="font-size: 1.35rem; font-weight: 400;">Perpustakaan</span>
+                    <strong class="d-block" style="font-size: 1.75rem; font-weight: 700; white-space: nowrap;">Setara Nusa</strong>
+                </span>
+            </div>
         </div>
 
         <div class="card">
             <div class="card-body login-card-body">
-                <p class="login-box-msg text-bold">Masuk ke akun Anda</p>
+                <p class="login-box-msg text-bold">Login Admin</p>
 
                 @if ($errors->any())
                     <div class="alert alert-danger" role="alert">
@@ -95,8 +99,7 @@
                     </div>
                 </form>
 
-                <a href="{{ route('register') }}" class="d-block text-center mt-3">Belum punya akun? Daftar di sini</a>
-                <a href="{{ route('member.index') }}" class="d-block text-center">Kembali ke katalog</a>
+                <a href="{{ route('member.index') }}" class="d-block text-center mt-3">Kembali ke katalog</a>
             </div>
         </div>
     </div>

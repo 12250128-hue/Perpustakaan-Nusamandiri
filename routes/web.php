@@ -24,8 +24,10 @@ use App\Http\Controllers\Member\WishlistController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [MemberController::class, 'index'])->name('member.index')->middleware('isMember');
+Route::redirect('/', '/Katalog_Buku');
+Route::get('/Katalog_Buku', [MemberController::class, 'index'])->name('member.index')->middleware('isMember');
 Route::get('detail-buku/{buku}', [MemberController::class, 'detailBuku'])->name('member.detailBuku')->middleware('isMember');
+Route::redirect('/Login', '/login');
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');

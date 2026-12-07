@@ -1,10 +1,12 @@
 <nav class="navbar navbar-expand navbar-dark bg-dark sticky-top"> 
     <div class="container"> 
-        <a class="navbar-brand d-inline-flex flex-column align-items-center text-center py-1" href="{{ url('/') }}" style="line-height: 1.15;">
+        <a class="navbar-brand d-inline-flex align-items-center py-1" href="{{ route('member.index') }}">
             <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
-                class="mb-1" style="width: 34px; height: 34px;">
-            <span style="font-size: 0.78rem; font-weight: 400;">Perpustakaan</span>
-            <b class="text-nowrap" style="font-size: 0.85rem; white-space: nowrap;">Setara Nusa</b>
+                class="mr-2" style="width: 54px; height: 54px;">
+            <span class="d-flex flex-column text-left" style="line-height: 1.15;">
+                <span style="font-size: 0.95rem; font-weight: 400;">Perpustakaan</span>
+                <strong style="font-size: 1.2rem; font-weight: 700; white-space: nowrap;">Setara Nusa</strong>
+            </span>
         </a>
         <button class="navbar-toggler" type="button" data-toggle="collapse" data
 target="#navbarsExample02" aria-controls="navbarsExample02" aria-expanded="false" 
@@ -86,7 +88,7 @@ solid fa-lock nav-icon"></i>&nbsp; Ganti Password</a>
                                     <i class="fas fa-sign-in-alt"></i>&nbsp; Login
                                 </a>
                             @else
-                                <a class="nav-link" href="{{ route('login') }}">
+                                <a class="nav-link" href="{{ route('member.index') }}#loginModal">
                                     <i class="fas fa-sign-in-alt"></i>&nbsp; Login
                                 </a>
                             @endif

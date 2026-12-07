@@ -57,7 +57,7 @@ class AuthController extends Controller
             return response()->json(['success' => $successMessage]);
         }
 
-        return redirect()->route('login')->with('success', $successMessage);
+        return redirect()->route('member.index')->with('success', $successMessage);
     }
 
     public function login(Request $request): RedirectResponse
@@ -73,21 +73,17 @@ class AuthController extends Controller
                 ->onlyInput('email');
         }
 
-        if (! in_array((int) $request->user()->role_id, [1, 2], true)) {
+        if ((int) $request->user()->role_id !== 1) {
             Auth::logout();
 
             return back()
-                ->withErrors(['email' => 'Email atau password salah, atau akun tidak aktif.'])
+                ->withErrors(['email' => 'Halaman login ini hanya untuk Admin. Silakan login melalui Katalog Buku.'])
                 ->onlyInput('email');
         }
 
         $request->session()->regenerate();
 
-        $destination = (int) $request->user()->role_id === 1
-            ? route('admin.dashboard')
-            : route('member.index');
-
-        return redirect($destination);
+        return redirect()->route('admin.dashboard');
     }
 
     public function loginMember(Request $request): JsonResponse
@@ -97,19 +93,33 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (! Auth::attempt([...$credentials, 'role_id' => 2, 'is_active' => true])) {
+        if (! Auth::attempt([...$credentials, 'is_active' => true])) {
             return response()->json([
                 'errors' => [
-                    'email' => ['Email atau password salah, atau akun anggota tidak aktif.'],
+                    'email' => ['Email atau password salah, atau akun tidak aktif.'],
+                ],
+            ], 422);
+        }
+
+        if (! in_array((int) $request->user()->role_id, [1, 2], true)) {
+            Auth::logout();
+
+            return response()->json([
+                'errors' => [
+                    'email' => ['Email atau password salah, atau akun tidak aktif.'],
                 ],
             ], 422);
         }
 
         $request->session()->regenerate();
 
+        $destination = (int) $request->user()->role_id === 1
+            ? route('admin.dashboard')
+            : route('member.index');
+
         return response()->json([
             'success' => 'Berhasil login.',
-            'redirect' => route('member.index'),
+            'redirect' => $destination,
         ]);
     }
 

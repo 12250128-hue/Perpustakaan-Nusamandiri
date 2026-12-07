@@ -3,7 +3,7 @@
     <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa" 
         class="brand-image img-circle elevation-3"> 
     <span class="brand-text font-weight-light">
-        Perpustakaan
+        <span>Perpustakaan</span>
         <strong class="brand-nowrap">Setara Nusa</strong>
     </span> 
 </a> 

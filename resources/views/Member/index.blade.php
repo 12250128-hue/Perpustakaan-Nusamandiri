@@ -224,7 +224,7 @@
                 @csrf
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title" id="loginModalLabel">Login Member</h4>
+                        <h4 class="modal-title" id="loginModalLabel">Login</h4>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Tutup">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -347,6 +347,10 @@
         });
 
         $('.catalog-chat-close').on('click', closeMemberChat);
+
+        if (window.location.hash === '#loginModal') {
+            $('#loginModal').modal('show');
+        }
 
         if (window.location.hash === '#chatModal') {
             openMemberChat();

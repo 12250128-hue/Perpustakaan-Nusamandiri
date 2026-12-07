@@ -565,40 +565,46 @@ html[data-theme="dark"] .alert-danger {
 
 .brand-link.elib-brand-stack {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0.9rem 0.75rem;
+    padding: 0.75rem 0.85rem;
     white-space: normal;
 }
 
 .brand-link.elib-brand-stack .brand-image {
     float: none;
-    margin: 0 0 0.45rem 0;
-    width: 52px;
-    height: 52px;
+    margin: 0 0.65rem 0 0;
+    width: 46px;
+    height: 46px;
     max-height: none;
+    flex-shrink: 0;
 }
 
 .brand-link.elib-brand-stack .brand-text {
-    display: block;
-    font-size: 0.95rem;
-    line-height: 1.25;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.88rem;
+    line-height: 1.15;
 }
 
 .brand-link.elib-brand-stack .brand-nowrap {
     display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
     white-space: nowrap;
 }
 
 body.sidebar-collapse .main-sidebar:not(:hover) .brand-link.elib-brand-stack {
+    justify-content: center;
     padding: 0.65rem 0.5rem;
 }
 
 body.sidebar-collapse .main-sidebar:not(:hover) .brand-link.elib-brand-stack .brand-image {
     width: 34px;
     height: 34px;
-    margin-bottom: 0;
+    margin-right: 0;
+}
+
+body.sidebar-collapse .main-sidebar:not(:hover) .brand-link.elib-brand-stack .brand-text {
+    display: none;
 }
 
