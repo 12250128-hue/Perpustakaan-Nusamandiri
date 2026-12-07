@@ -18,37 +18,44 @@
     <link rel="stylesheet" href="{{ asset('assets/dist/css/elibrary-theme.css') }}?v={{ filemtime(public_path('assets/dist/css/elibrary-theme.css')) }}">
 </head>
 
-<body class="hold-transition login-page">
+<body class="auth-illustrated-page">
     <button type="button" class="btn btn-light theme-toggle auth-theme-toggle" data-theme-toggle
         aria-label="Aktifkan tema gelap" aria-pressed="false">
         <i class="fas fa-moon" aria-hidden="true"></i>
         <span data-theme-label>Gelap</span>
     </button>
-    <div class="login-box">
-        <div class="login-logo">
-            <div class="d-inline-flex align-items-center text-left">
+
+    <div class="auth-split-shell">
+        <div class="auth-card-panel">
+            <div class="auth-brand-header">
                 <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
-                    class="mr-3" style="width: 72px; height: 72px;">
-                <span style="line-height: 1.15;">
-                    <span class="d-block" style="font-size: 1.35rem; font-weight: 400;">Perpustakaan</span>
-                    <strong class="d-block" style="font-size: 1.75rem; font-weight: 700; white-space: nowrap;">Setara Nusa</strong>
-                </span>
+                    class="auth-brand-logo">
+                <div class="auth-brand-text">
+                    <span class="auth-brand-top">Perpustakaan</span>
+                    <strong class="auth-brand-name">Setara Nusa</strong>
+                </div>
             </div>
-        </div>
 
-        <div class="card">
-            <div class="card-body login-card-body">
-                <p class="login-box-msg text-bold">Masuk ke akun Anda</p>
+            <h1 class="auth-heading">Masuk ke Akun Anda</h1>
+            <p class="auth-subheading">Gunakan email dan kata sandi untuk mengakses perpustakaan.</p>
 
-                @if ($errors->any())
-                    <div class="alert alert-danger" role="alert">
-                        {{ $errors->first() }}
-                    </div>
-                @endif
+            @if (session('success'))
+                <div class="alert alert-success" role="alert">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-                <form method="POST" action="{{ route('login') }}">
-                    @csrf
-                    <div class="input-group mb-3">
+            @if ($errors->any())
+                <div class="alert alert-danger" role="alert">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
+            <form method="POST" action="{{ route('login') }}">
+                @csrf
+                <div class="form-group mb-3">
+                    <div class="auth-input-wrap @error('email') is-invalid @enderror">
+                        <span class="fas fa-envelope auth-input-icon" aria-hidden="true"></span>
                         <input
                             type="email"
                             class="form-control @error('email') is-invalid @enderror"
@@ -60,51 +67,69 @@
                             required
                             autofocus
                         >
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-envelope"></span>
-                            </div>
-                        </div>
-                        @error('email')
-                            <span class="invalid-feedback" role="alert">{{ $message }}</span>
-                        @enderror
                     </div>
+                    @error('email')
+                        <span class="invalid-feedback d-block" role="alert">{{ $message }}</span>
+                    @enderror
+                </div>
 
-                    <div class="input-group mb-3">
+                <div class="form-group mb-3">
+                    <div class="auth-input-wrap @error('password') is-invalid @enderror">
+                        <span class="fas fa-lock auth-input-icon" aria-hidden="true"></span>
                         <input
                             type="password"
                             class="form-control @error('password') is-invalid @enderror"
-                            placeholder="Password"
+                            placeholder="Kata Sandi"
                             id="password"
                             name="password"
                             autocomplete="current-password"
                             required
                         >
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-lock"></span>
-                            </div>
-                        </div>
-                        @error('password')
-                            <span class="invalid-feedback" role="alert">{{ $message }}</span>
-                        @enderror
+                        <button type="button" class="auth-password-toggle" data-toggle-password="#password"
+                            aria-label="Tampilkan kata sandi">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
                     </div>
+                    @error('password')
+                        <span class="invalid-feedback d-block" role="alert">{{ $message }}</span>
+                    @enderror
+                </div>
 
-                    <div class="row">
-                        <div class="col-12 pb-2">
-                            <button type="submit" class="btn btn-primary btn-block">
-                                <i class="fas fa-sign-in-alt"></i> Masuk
-                            </button>
-                        </div>
-                    </div>
-                </form>
+                <button type="submit" class="btn btn-auth-primary">
+                    Masuk
+                </button>
+            </form>
 
-                <a href="{{ route('register') }}" class="d-block text-center mt-3">Belum punya akun? Daftar di sini</a>
-                <a href="{{ route('member.index') }}" class="d-block text-center">Lihat Katalog Buku</a>
+            <div class="auth-divider"><span>atau</span></div>
+
+            <a href="{{ route('member.index') }}" class="btn-auth-outline">
+                <i class="fas fa-book-open mr-2" aria-hidden="true"></i> Jelajahi Koleksi
+            </a>
+
+            <div class="auth-footer-links">
+                Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a>
             </div>
         </div>
     </div>
+
     <script src="{{ asset('assets/dist/js/elibrary-theme.js') }}"></script>
+    <script>
+        document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const input = document.querySelector(btn.getAttribute('data-toggle-password'));
+                const icon = btn.querySelector('i');
+                if (!input) {
+                    return;
+                }
+                const isPassword = input.type === 'password';
+                input.type = isPassword ? 'text' : 'password';
+                if (icon) {
+                    icon.className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+                }
+                btn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+            });
+        });
+    </script>
 </body>
 
 </html>

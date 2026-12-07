@@ -101,7 +101,8 @@ class MemberCatalogAndAuthTest extends TestCase
         $response->assertOk();
         $response->assertSee('action="'.route('login').'"', false);
         $response->assertSee('name="_token"', false);
-        $response->assertSee('Masuk ke akun Anda');
+        $response->assertSee('Masuk ke Akun Anda');
+        $response->assertSee('Jelajahi Koleksi');
         $response->assertSee('href="'.route('register').'"', false);
 
         $this->get('/Login')->assertRedirect('/login');

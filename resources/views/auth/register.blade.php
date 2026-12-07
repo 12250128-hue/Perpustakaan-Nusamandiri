@@ -18,38 +18,39 @@
     <link rel="stylesheet" href="{{ asset('assets/dist/css/elibrary-theme.css') }}?v={{ filemtime(public_path('assets/dist/css/elibrary-theme.css')) }}">
 </head>
 
-<body class="hold-transition register-page">
+<body class="auth-illustrated-page">
     <button type="button" class="btn btn-light theme-toggle auth-theme-toggle" data-theme-toggle
         aria-label="Aktifkan tema gelap" aria-pressed="false">
         <i class="fas fa-moon" aria-hidden="true"></i>
         <span data-theme-label>Gelap</span>
     </button>
-    <div class="register-box">
-        <div class="register-logo">
-            <div class="d-inline-flex align-items-center text-left">
+
+    <div class="auth-split-shell">
+        <div class="auth-card-panel">
+            <div class="auth-brand-header">
                 <img src="{{ asset('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo Perpustakaan Setara Nusa"
-                    class="mr-3" style="width: 72px; height: 72px;">
-                <span style="line-height: 1.15;">
-                    <span class="d-block" style="font-size: 1.35rem; font-weight: 400;">Perpustakaan</span>
-                    <strong class="d-block" style="font-size: 1.75rem; font-weight: 700; white-space: nowrap;">Setara Nusa</strong>
-                </span>
+                    class="auth-brand-logo">
+                <div class="auth-brand-text">
+                    <span class="auth-brand-top">Perpustakaan</span>
+                    <strong class="auth-brand-name">Setara Nusa</strong>
+                </div>
             </div>
-        </div>
 
-        <div class="card">
-            <div class="card-body register-card-body">
-                <p class="register-box-msg text-bold">Daftar sebagai anggota</p>
+            <h1 class="auth-heading">Daftar sebagai anggota</h1>
+            <p class="auth-subheading">Lengkapi data diri Anda untuk membuat akun anggota perpustakaan.</p>
 
-                @if ($errors->any())
-                    <div class="alert alert-danger" role="alert">
-                        {{ $errors->first() }}
-                    </div>
-                @endif
+            @if ($errors->any())
+                <div class="alert alert-danger" role="alert">
+                    {{ $errors->first() }}
+                </div>
+            @endif
 
-                <form method="POST" action="{{ route('register') }}">
-                    @csrf
+            <form method="POST" action="{{ route('register') }}">
+                @csrf
 
-                    <div class="input-group mb-3">
+                <div class="form-group mb-3">
+                    <div class="auth-input-wrap @error('nama') is-invalid @enderror">
+                        <span class="fas fa-user auth-input-icon" aria-hidden="true"></span>
                         <input
                             type="text"
                             class="form-control @error('nama') is-invalid @enderror"
@@ -61,32 +62,33 @@
                             required
                             autofocus
                         >
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-user"></span>
-                            </div>
-                        </div>
-                        @error('nama')
-                            <span class="invalid-feedback" role="alert">{{ $message }}</span>
-                        @enderror
                     </div>
+                    @error('nama')
+                        <span class="invalid-feedback d-block" role="alert">{{ $message }}</span>
+                    @enderror
+                </div>
 
-                    <div class="input-group mb-3">
+                <div class="form-group mb-3">
+                    <div class="auth-input-wrap @error('alamat') is-invalid @enderror">
+                        <span class="fas fa-map-marker-alt auth-input-icon" aria-hidden="true"></span>
                         <textarea
                             class="form-control @error('alamat') is-invalid @enderror"
                             placeholder="Alamat"
                             id="alamat"
                             name="alamat"
-                            rows="3"
+                            rows="2"
                             autocomplete="street-address"
                             required
                         >{{ old('alamat') }}</textarea>
-                        @error('alamat')
-                            <span class="invalid-feedback" role="alert">{{ $message }}</span>
-                        @enderror
                     </div>
+                    @error('alamat')
+                        <span class="invalid-feedback d-block" role="alert">{{ $message }}</span>
+                    @enderror
+                </div>
 
-                    <div class="input-group mb-3">
+                <div class="form-group mb-3">
+                    <div class="auth-input-wrap @error('email') is-invalid @enderror">
+                        <span class="fas fa-envelope auth-input-icon" aria-hidden="true"></span>
                         <input
                             type="email"
                             class="form-control @error('email') is-invalid @enderror"
@@ -97,17 +99,15 @@
                             autocomplete="email"
                             required
                         >
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-envelope"></span>
-                            </div>
-                        </div>
-                        @error('email')
-                            <span class="invalid-feedback" role="alert">{{ $message }}</span>
-                        @enderror
                     </div>
+                    @error('email')
+                        <span class="invalid-feedback d-block" role="alert">{{ $message }}</span>
+                    @enderror
+                </div>
 
-                    <div class="input-group mb-3">
+                <div class="form-group mb-3">
+                    <div class="auth-input-wrap @error('password') is-invalid @enderror">
+                        <span class="fas fa-lock auth-input-icon" aria-hidden="true"></span>
                         <input
                             type="password"
                             class="form-control @error('password') is-invalid @enderror"
@@ -117,17 +117,19 @@
                             autocomplete="new-password"
                             required
                         >
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-lock"></span>
-                            </div>
-                        </div>
-                        @error('password')
-                            <span class="invalid-feedback" role="alert">{{ $message }}</span>
-                        @enderror
+                        <button type="button" class="auth-password-toggle" data-toggle-password="#password"
+                            aria-label="Tampilkan kata sandi">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
                     </div>
+                    @error('password')
+                        <span class="invalid-feedback d-block" role="alert">{{ $message }}</span>
+                    @enderror
+                </div>
 
-                    <div class="input-group mb-3">
+                <div class="form-group mb-3">
+                    <div class="auth-input-wrap">
+                        <span class="fas fa-lock auth-input-icon" aria-hidden="true"></span>
                         <input
                             type="password"
                             class="form-control"
@@ -137,24 +139,48 @@
                             autocomplete="new-password"
                             required
                         >
-                        <div class="input-group-append">
-                            <div class="input-group-text">
-                                <span class="fas fa-lock"></span>
-                            </div>
-                        </div>
+                        <button type="button" class="auth-password-toggle" data-toggle-password="#password_confirmation"
+                            aria-label="Tampilkan konfirmasi kata sandi">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
                     </div>
+                </div>
 
-                    <button type="submit" class="btn btn-primary btn-block">
-                        <i class="fas fa-user-plus"></i> Daftar
-                    </button>
-                </form>
+                <button type="submit" class="btn btn-auth-primary">
+                    Daftar
+                </button>
+            </form>
 
-                <a href="{{ route('login') }}" class="d-block text-center mt-3">Sudah punya akun? Masuk</a>
-                <a href="{{ route('member.index') }}" class="d-block text-center">Kembali ke katalog</a>
+            <div class="auth-divider"><span>atau</span></div>
+
+            <a href="{{ route('member.index') }}" class="btn-auth-outline">
+                <i class="fas fa-book-open mr-2" aria-hidden="true"></i> Jelajahi Koleksi
+            </a>
+
+            <div class="auth-footer-links">
+                Sudah punya akun? <a href="{{ route('login') }}">Masuk</a>
             </div>
         </div>
     </div>
+
     <script src="{{ asset('assets/dist/js/elibrary-theme.js') }}"></script>
+    <script>
+        document.querySelectorAll('[data-toggle-password]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const input = document.querySelector(btn.getAttribute('data-toggle-password'));
+                const icon = btn.querySelector('i');
+                if (!input) {
+                    return;
+                }
+                const isPassword = input.type === 'password';
+                input.type = isPassword ? 'text' : 'password';
+                if (icon) {
+                    icon.className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+                }
+                btn.setAttribute('aria-label', isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+            });
+        });
+    </script>
 </body>
 
 </html>
