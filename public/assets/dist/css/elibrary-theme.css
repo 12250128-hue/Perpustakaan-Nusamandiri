@@ -987,32 +987,75 @@ body.catalog-illustrated-page::before {
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-color: #fef5ec;
-    background-image: url('../img/catalog-bg-light.jpg?v=20261208c');
-    background-size: cover;
-    background-position: center bottom;
-    background-repeat: no-repeat;
+    background-color: #fdf5ea;
+    background-image:
+        linear-gradient(
+            to bottom,
+            #fdf5ea calc(100vh - 59.78vw),
+            rgb(253 245 234 / 0%) calc(100vh - 59.78vw + 48px)
+        ),
+        url('../img/catalog-bg-light.jpg?v=20261208c');
+    background-size: 100% 100%, 100% auto;
+    background-position: 0 0, center bottom;
+    background-repeat: no-repeat, no-repeat;
 }
 
 html[data-theme="dark"] body.catalog-illustrated-page::before {
-    background-color: #013f32;
-    background-image: url('../img/catalog-bg-dark.jpg?v=20261208c');
+    background-color: #013b2f;
+    background-image:
+        linear-gradient(
+            to bottom,
+            #013b2f calc(100vh - 59.78vw),
+            rgb(1 59 47 / 0%) calc(100vh - 59.78vw + 48px)
+        ),
+        url('../img/catalog-bg-dark.jpg?v=20261208c');
+}
+
+@media (min-aspect-ratio: 168/100) {
+    body.catalog-illustrated-page::before {
+        background-image: url('../img/catalog-bg-light.jpg?v=20261208c');
+        background-size: cover;
+        background-position: center bottom;
+    }
+
+    html[data-theme="dark"] body.catalog-illustrated-page::before {
+        background-image: url('../img/catalog-bg-dark.jpg?v=20261208c');
+    }
 }
 
 @media (min-aspect-ratio: 19/10) {
     body.catalog-illustrated-page::before {
+        background-image:
+            linear-gradient(
+                to bottom,
+                #fdf5ea calc(100vh - 42.35vw),
+                rgb(253 245 234 / 0%) calc(100vh - 42.35vw + 48px)
+            ),
+            url('../img/catalog-bg-light-wide.jpg?v=20261208c');
+        background-size: 100% 100%, 100% auto;
+        background-position: 0 0, center bottom;
+    }
+
+    html[data-theme="dark"] body.catalog-illustrated-page::before {
+        background-image:
+            linear-gradient(
+                to bottom,
+                #013b2f calc(100vh - 42.35vw),
+                rgb(1 59 47 / 0%) calc(100vh - 42.35vw + 48px)
+            ),
+            url('../img/catalog-bg-dark-wide.jpg?v=20261208c');
+    }
+}
+
+@media (min-aspect-ratio: 237/100) {
+    body.catalog-illustrated-page::before {
         background-image: url('../img/catalog-bg-light-wide.jpg?v=20261208c');
+        background-size: cover;
+        background-position: center bottom;
     }
 
     html[data-theme="dark"] body.catalog-illustrated-page::before {
         background-image: url('../img/catalog-bg-dark-wide.jpg?v=20261208c');
-    }
-}
-
-@media (max-aspect-ratio: 4/3) {
-    body.catalog-illustrated-page::before {
-        background-size: 100% auto;
-        background-position: center bottom;
     }
 }
 
