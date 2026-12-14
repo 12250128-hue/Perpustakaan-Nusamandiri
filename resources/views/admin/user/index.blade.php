@@ -55,7 +55,7 @@ striped">
                                             <span class="badge badge-{{ $item->role_id == 1 ? 'success' : 'warning' }}">{{ $item->role_id == 1 ? 'Administrator' : 'Member' }}</span> 
                                         </td> 
                                         <td class="text-center"> 
-                                            <img src="{{ asset('storage/' . $item->image) }}" alt="User Image" width="70%"> 
+                                            <img src="{{ asset('storage/' . ($item->image ?: 'profil-pic/default.jpg')) }}" alt="User Image" class="rounded-circle object-fit-cover" style="width: 48px; height: 48px; object-fit: cover;"> 
                                         </td> 
                                         <td class="all text-nowrap"> 
                                             <div class="d-flex align-items-center flex-nowrap" style="gap: 4px;"> 

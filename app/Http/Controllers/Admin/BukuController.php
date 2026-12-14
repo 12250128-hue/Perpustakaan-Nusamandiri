@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
 use App\Models\Buku;
 use App\Models\Kategori;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -68,7 +69,9 @@ class BukuController extends Controller
         $validatedData['image'] = $imagePath;
         $validatedData['dipinjam'] = 0;
         $validatedData['dibooking'] = 0;
-        Buku::create($validatedData);
+        $buku = Buku::create($validatedData);
+
+        ActivityLog::record('buku', 'Tambah Buku', "Menambahkan buku \"{$buku->judul_buku}\".", $buku);
 
         return redirect()->route('admin.master.buku.index')->with('success', 'Buku berhasil ditambahkan!');
     }
@@ -133,6 +136,8 @@ class BukuController extends Controller
 
         $buku->update($data);
 
+        ActivityLog::record('buku', 'Ubah Buku', "Memperbarui data buku \"{$buku->judul_buku}\".", $buku);
+
         return redirect()->route('admin.master.buku.index')->with('success', 'Buku berhasil diupdate.');
     }
 
@@ -150,7 +155,10 @@ class BukuController extends Controller
             Storage::disk('public')->delete($buku->file_ebook);
         }
 
+        $judulBuku = $buku->judul_buku;
         $buku->delete();
+
+        ActivityLog::record('buku', 'Hapus Buku', "Menghapus buku \"{$judulBuku}\".");
 
         return redirect()->back()->with('success', 'Buku berhasil dihapus.');
     }

@@ -42,9 +42,14 @@
                         <h3 class="card-title font-weight-bold">
                             <i class="fas fa-edit mr-1"></i> Catat Kunjungan
                         </h3>
-                        <button type="button" class="btn btn-sm btn-outline-success" data-toggle="modal" data-target="#scannerModal">
-                            <i class="fas fa-qrcode mr-1"></i> Scan Kartu
-                        </button>
+                        <div class="d-flex" style="gap: 4px;">
+                            <a href="{{ route('tamu.create') }}" target="_blank" class="btn btn-sm btn-outline-info" title="Buka Form Buku Tamu Publik">
+                                <i class="fas fa-external-link-alt mr-1"></i> Form Tamu
+                            </a>
+                            <button type="button" class="btn btn-sm btn-outline-success" data-toggle="modal" data-target="#scannerModal">
+                                <i class="fas fa-qrcode mr-1"></i> Scan QR
+                            </button>
+                        </div>
                     </div>
                     <form method="POST" action="{{ route('admin.transaksi.buku-tamu.store') }}">
                         @csrf
@@ -111,19 +116,26 @@
             {{-- Tabel Riwayat Kunjungan --}}
             <div class="col-lg-8">
                 <div class="card card-outline card-primary shadow-sm">
-                    <div class="card-header d-flex justify-content-between align-items-center">
-                        <h3 class="card-title font-weight-bold">
+                    <div class="card-header d-flex flex-wrap justify-content-between align-items-center" style="gap: 8px;">
+                        <h3 class="card-title font-weight-bold mb-0">
                             <i class="fas fa-list mr-1"></i> Riwayat Kunjungan
                         </h3>
-                        <form method="GET" action="{{ route('admin.transaksi.buku-tamu.index') }}" class="form-inline">
-                            <label class="mr-2 text-muted small">Filter Tanggal:</label>
-                            <input type="date" name="tanggal" value="{{ $tanggal }}" class="form-control form-control-sm mr-2" onchange="this.form.submit()">
-                            @if ($tanggal !== now()->format('Y-m-d'))
-                                <a href="{{ route('admin.transaksi.buku-tamu.index') }}" class="btn btn-sm btn-outline-secondary" title="Kembali ke Hari Ini">
-                                    Hari Ini
-                                </a>
-                            @endif
-                        </form>
+                        <div class="d-flex flex-wrap align-items-center" style="gap: 8px;">
+                            @include('admin.partials.export-buttons', [
+                                'pdfUrl' => route('admin.transaksi.buku-tamu.export', array_filter(['format' => 'pdf', 'tanggal' => $tanggal])),
+                                'xlsxUrl' => route('admin.transaksi.buku-tamu.export', array_filter(['format' => 'xlsx', 'tanggal' => $tanggal])),
+                                'csvUrl' => route('admin.transaksi.buku-tamu.export', array_filter(['format' => 'csv', 'tanggal' => $tanggal])),
+                            ])
+                            <form method="GET" action="{{ route('admin.transaksi.buku-tamu.index') }}" class="form-inline">
+                                <label class="mr-2 text-muted small">Filter Tanggal:</label>
+                                <input type="date" name="tanggal" value="{{ $tanggal }}" class="form-control form-control-sm mr-2" onchange="this.form.submit()">
+                                @if ($tanggal !== now()->format('Y-m-d'))
+                                    <a href="{{ route('admin.transaksi.buku-tamu.index') }}" class="btn btn-sm btn-outline-secondary" title="Kembali ke Hari Ini">
+                                        Hari Ini
+                                    </a>
+                                @endif
+                            </form>
+                        </div>
                     </div>
                     <div class="card-body table-responsive p-0">
                         <table class="table table-bordered table-striped table-sm mb-0">
@@ -134,13 +146,14 @@
                                     <th>Nama Pengunjung</th>
                                     <th>Status / Institusi</th>
                                     <th>Keperluan</th>
+                                    <th>Log Pinjam / Aksi</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse ($kunjungan as $visit)
                                     <tr>
                                         <td>{{ $kunjungan->firstItem() + $loop->index }}</td>
-                                        <td>{{ $visit->created_at->format('H:i') }} WITA</td>
+                                        <td>{{ $visit->created_at->format('H:i') }} WIB</td>
                                         <td>
                                             @if ($visit->user)
                                                 <i class="fas fa-id-badge text-success mr-1"></i>
@@ -156,12 +169,56 @@
                                             @else
                                                 <span class="badge badge-secondary">{{ $visit->institusi ?: 'Tamu Umum' }}</span>
                                             @endif
+                                            @if ($visit->kode_tamu)
+                                                <div class="small text-muted mt-1">{{ $visit->kode_tamu }}</div>
+                                            @endif
+                                            @if ($visit->status_verifikasi === 'menunggu')
+                                                <span class="badge badge-warning">Menunggu Verifikasi</span>
+                                            @elseif ($visit->status_verifikasi === 'selesai')
+                                                <span class="badge badge-dark">Check-out {{ $visit->checkout_at?->format('H:i') }}</span>
+                                            @endif
                                         </td>
                                         <td>{{ $visit->keperluan }}</td>
+                                        <td>
+                                            @if ($visit->pinjaman->isNotEmpty())
+                                                @foreach ($visit->pinjaman as $loan)
+                                                    <div class="mb-1">
+                                                        <span class="badge badge-dark">{{ $loan->no_pinjam }}</span>
+                                                        @if ($loan->labelIdentitas())
+                                                            <span class="badge badge-warning">{{ $loan->labelIdentitas() }}</span>
+                                                        @endif
+                                                        @foreach ($loan->pinjam_detail as $detail)
+                                                            <div class="small">
+                                                                {{ $detail->buku?->judul_buku ?? '-' }}
+                                                                <span class="badge {{ $detail->status === 'Kembali' ? 'badge-success' : 'badge-info' }}">
+                                                                    {{ $detail->status }}
+                                                                </span>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                @endforeach
+                                            @endif
+                                            <div class="d-flex flex-wrap" style="gap: 4px;">
+                                                @if (! $visit->user)
+                                                    <a href="{{ route('admin.transaksi.walkin.create', ['buku_tamu_id' => $visit->id]) }}"
+                                                        class="btn btn-xs btn-outline-success">
+                                                        <i class="fas fa-book-reader mr-1"></i> Pinjamkan Buku
+                                                    </a>
+                                                @endif
+                                                @if ($visit->status_verifikasi !== 'selesai')
+                                                    <form method="POST" action="{{ route('admin.transaksi.buku-tamu.checkout', $visit) }}" class="d-inline mb-0">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-xs btn-outline-secondary">
+                                                            <i class="fas fa-sign-out-alt mr-1"></i> Check-out
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                            </div>
+                                        </td>
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="text-center text-muted py-4">
+                                        <td colspan="6" class="text-center text-muted py-4">
                                             Belum ada presensi kunjungan pada tanggal ini.
                                         </td>
                                     </tr>
@@ -216,21 +273,35 @@
 
         $('#scannerModal').on('shown.bs.modal', function () {
             function onScanSuccess(decodedText) {
-                // QR Code berisi: "ID|NAMA"
-                let parts = decodedText.split('|');
-                let memberId = parts[0].trim();
-
-                $('#qr-reader-results').text('Terdeteksi: ' + decodedText);
-
-                // Auto select di dropdown
-                $('#tipe_member').prop('checked', true).trigger('change');
-                $('#user_id').val(memberId).trigger('change');
-
-                toastr.success('Kartu anggota berhasil di-scan: ' + decodedText);
+                let raw = decodedText.trim();
+                $('#qr-reader-results').text('Terdeteksi: ' + raw);
 
                 if (html5QrcodeScanner) {
                     html5QrcodeScanner.clear();
                 }
+
+                if (raw.toUpperCase().startsWith('TAMU|')) {
+                    $.post(@json(route('admin.transaksi.buku-tamu.verifikasi-qr')), {
+                        _token: @json(csrf_token()),
+                        kode: raw
+                    }).done(function (response) {
+                        $('#scannerModal').modal('hide');
+                        toastr.success(response.message);
+                        window.location.reload();
+                    }).fail(function (xhr) {
+                        toastr.error(xhr.responseJSON?.message || 'QR Tamu tidak valid.');
+                    });
+                    return;
+                }
+
+                // QR Code Kartu Anggota berisi: "ID|NAMA"
+                let parts = raw.split('|');
+                let memberId = parts[0].trim();
+
+                $('#tipe_member').prop('checked', true).trigger('change');
+                $('#user_id').val(memberId).trigger('change');
+
+                toastr.success('Kartu anggota berhasil di-scan: ' + raw);
                 $('#scannerModal').modal('hide');
             }
 

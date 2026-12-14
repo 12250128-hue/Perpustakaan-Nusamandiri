@@ -52,7 +52,13 @@ or any other icon font library -->
                             <i class="fas fa-users nav-icon"></i>  
                             <p>User</p> 
                         </a> 
-                    </li> 
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('admin.master.stock-opname.index') }}" class="nav-link {{ request()->routeIs('admin.master.stock-opname.*') ? 'active' : '' }}">
+                            <i class="fas fa-clipboard-check nav-icon"></i>
+                            <p>Stock Opname</p>
+                        </a>
+                    </li>
                     <li class="nav-item has-treeview {{ request()->routeIs('admin.transaksi.*') ? 'menu-open' : '' }}">
                         <a href="#" class="nav-link {{ request()->routeIs('admin.transaksi.*') ? 'active' : '' }}">
                             <i class="nav-icon fas fa-exchange-alt"></i>
@@ -81,6 +87,13 @@ or any other icon font library -->
                                     class="nav-link {{ request()->routeIs('admin.transaksi.pengembalian.*') ? 'active' : '' }}">
                                     <i class="fas fa-undo nav-icon"></i>
                                     <p>Pengembalian</p>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="{{ route('admin.transaksi.denda.index') }}"
+                                    class="nav-link {{ request()->routeIs('admin.transaksi.denda.*') ? 'active' : '' }}">
+                                    <i class="fas fa-money-bill-wave nav-icon"></i>
+                                    <p>Tunggakan Denda</p>
                                 </a>
                             </li>
                             <li class="nav-item">
@@ -114,6 +127,13 @@ or any other icon font library -->
                     </li>
                 </ul> 
             </li> 
+            <li class="nav-item">
+                <a href="{{ route('admin.aktivitas-log.index') }}"
+                    class="nav-link {{ request()->routeIs('admin.aktivitas-log.*') ? 'active' : '' }}">
+                    <i class="nav-icon fas fa-history"></i>
+                    <p>Log Aktivitas</p>
+                </a>
+            </li>
             <li class="nav-item">
                 <a href="{{ route('admin.pengaturan.index') }}"
                     class="nav-link {{ request()->routeIs('admin.pengaturan.*') ? 'active' : '' }}">

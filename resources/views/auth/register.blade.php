@@ -20,9 +20,8 @@
 
 <body class="auth-illustrated-page">
     <button type="button" class="btn btn-light theme-toggle auth-theme-toggle" data-theme-toggle
-        aria-label="Aktifkan tema gelap" aria-pressed="false">
+        aria-label="Aktifkan tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
         <i class="fas fa-moon" aria-hidden="true"></i>
-        <span data-theme-label>Gelap</span>
     </button>
 
     <div class="auth-split-shell">

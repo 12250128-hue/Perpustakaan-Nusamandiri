@@ -18,6 +18,7 @@ class PinjamDetail extends Model
         'extended_at',
         'status',
         'denda',
+        'denda_kerusakan',
         'denda_status',
         'kondisi_buku',
         'catatan_kondisi',
@@ -33,6 +34,7 @@ class PinjamDetail extends Model
             'return_requested_at' => 'datetime',
             'extended_at' => 'datetime',
             'denda' => 'decimal:2',
+            'denda_kerusakan' => 'decimal:2',
         ];
     }
 
@@ -70,10 +72,22 @@ class PinjamDetail extends Model
         return max(0, (int) ceil($secondsLate / 86400));
     }
 
-    public function totalDenda(): ?float
+    public function dendaKeterlambatan(): ?float
     {
         $lateDays = $this->hariTerlambat();
 
         return $lateDays === null ? null : (float) $this->denda * $lateDays;
+    }
+
+    public function totalDenda(): ?float
+    {
+        $lateFine = $this->dendaKeterlambatan();
+        $damageFine = (float) ($this->denda_kerusakan ?? 0);
+
+        if ($lateFine === null) {
+            return $damageFine > 0 ? $damageFine : null;
+        }
+
+        return $lateFine + $damageFine;
     }
 }

@@ -203,7 +203,7 @@ rel="stylesheet">
     </style> 
 </head> 
  
-<body> 
+<body class="@yield('body_class')"> 
     <div class="content"> 
         {{-- Navbar Start --}} 
         @include('Member.Layout.navbar')

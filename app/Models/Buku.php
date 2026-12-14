@@ -37,6 +37,16 @@ class Buku extends Model
         return $this->hasMany(Wishlist::class, 'buku_id');
     }
 
+    public function reservasi(): HasMany
+    {
+        return $this->hasMany(ReservasiBuku::class, 'buku_id');
+    }
+
+    public function pinjamDetails(): HasMany
+    {
+        return $this->hasMany(PinjamDetail::class, 'id_buku');
+    }
+
     public function averageRating(): float
     {
         return round((float) ($this->ulasan()->avg('rating') ?? 0), 1);

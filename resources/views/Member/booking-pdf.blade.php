@@ -84,6 +84,13 @@
 <body>
     <h1>Data Booking</h1>
 
+    @isset($qrBase64)
+        <div style="text-align: center; margin-bottom: 16px;">
+            <img src="data:image/png;base64,{{ $qrBase64 }}" alt="QR Code Booking" style="width: 90px; height: 90px;">
+            <div style="font-size: 9px; color: #555; margin-top: 4px;">QR Verifikasi Booking: {{ $booking->id_booking }}</div>
+        </div>
+    @endisset
+
     <table class="summary">
         <thead>
             <tr>

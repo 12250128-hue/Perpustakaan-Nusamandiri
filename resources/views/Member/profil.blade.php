@@ -70,6 +70,36 @@
                     </form>
                 </div>
             </div>
+
+            <div class="col-lg-4 mt-4 mt-lg-0">
+                <div class="card card-success card-outline">
+                    <div class="card-header">
+                        <h3 class="card-title font-weight-bold">
+                            <i class="fas fa-qrcode mr-1"></i> Kartu Anggota &amp; QR Code Saya
+                        </h3>
+                    </div>
+                    <div class="card-body text-center">
+                        <p class="small text-muted mb-2">
+                            Tunjukkan QR Code ini kepada petugas saat mengisi <strong>Buku Tamu</strong>, <strong>Pinjam Langsung</strong>, atau <strong>Pengembalian Buku</strong>.
+                        </p>
+                        <div class="d-inline-block p-2 bg-white border rounded mb-2">
+                            <img src="data:image/png;base64,{{ $qrBase64 }}" alt="QR Code Anggota {{ Auth::user()->nama }}" style="width: 160px; height: 160px;">
+                        </div>
+                        <div class="mb-2">
+                            <div class="bg-white p-2 border rounded d-inline-block">
+                                <img src="data:image/png;base64,{{ $barcode1dBase64 }}" alt="Barcode {{ $memberCode }}" style="height: 36px; max-width: 100%;">
+                                <div class="small font-weight-bold text-dark mt-1" style="letter-spacing: 1px;">{{ $memberCode }}</div>
+                            </div>
+                        </div>
+                        <div class="small text-muted mb-3">
+                            <strong>{{ Auth::user()->nama }}</strong>
+                        </div>
+                        <a href="{{ route('member.profil.kartu-qr') }}" target="_blank" class="btn btn-success btn-block">
+                            <i class="fas fa-id-card mr-1"></i> Unduh / Cetak Kartu PDF
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 @endsection

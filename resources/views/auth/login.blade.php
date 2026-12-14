@@ -20,9 +20,8 @@
 
 <body class="auth-illustrated-page">
     <button type="button" class="btn btn-light theme-toggle auth-theme-toggle" data-theme-toggle
-        aria-label="Aktifkan tema gelap" aria-pressed="false">
+        aria-label="Aktifkan tema gelap" aria-pressed="false" title="Aktifkan tema gelap">
         <i class="fas fa-moon" aria-hidden="true"></i>
-        <span data-theme-label>Gelap</span>
     </button>
 
     <div class="auth-split-shell">
@@ -108,6 +107,9 @@
 
             <div class="auth-footer-links">
                 Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a>
+                <div class="mt-2">
+                    Pengunjung luar? <a href="{{ route('tamu.create') }}">Isi Buku Tamu &amp; Ambil QR Pass</a>
+                </div>
             </div>
         </div>
     </div>

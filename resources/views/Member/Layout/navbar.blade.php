@@ -47,11 +47,41 @@ aria-label="Toggle navigation">
                             <i class="fas fa-heart text-danger"></i> Wishlist
                             <span class="badge badge-danger">{{ Auth::user()->totalWishlist() }}</span>
                         </a>
-                    </li> 
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {{ request()->routeIs('member.reservasi.*') ? 'active' : '' }}"
+                            href="{{ route('member.reservasi.index') }}">
+                            Antrean
+                        </a>
+                    </li>
  @endauth 
             </ul> 
             <div class="form-inline my-2 my-md-0">
                 <ul class="navbar-nav mr-auto"> 
+                    @auth
+                        @php($memberNotifs = Auth::user()->memberNotifications())
+                        <li class="nav-item dropdown d-flex align-items-center">
+                            <a class="nav-link" data-toggle="dropdown" href="#" title="Notifikasi">
+                                <i class="fas fa-bell"></i>
+                                @if (count($memberNotifs) > 0)
+                                    <span class="badge badge-warning navbar-badge">{{ count($memberNotifs) }}</span>
+                                @endif
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right" style="min-width: 280px;">
+                                <span class="dropdown-header">{{ count($memberNotifs) }} Notifikasi</span>
+                                @forelse ($memberNotifs as $notif)
+                                    <div class="dropdown-divider"></div>
+                                    <a href="{{ $notif['url'] }}" class="dropdown-item small text-wrap">
+                                        <i class="{{ $notif['icon'] }} {{ $notif['color'] }} mr-2"></i>
+                                        {{ $notif['title'] }}
+                                    </a>
+                                @empty
+                                    <div class="dropdown-divider"></div>
+                                    <span class="dropdown-item small text-muted">Tidak ada notifikasi baru.</span>
+                                @endforelse
+                            </div>
+                        </li>
+                    @endauth
                     <li class="nav-item d-flex align-items-center">
                         <button type="button" class="btn btn-link nav-link theme-toggle" data-theme-toggle
                             aria-label="Aktifkan tema gelap" aria-pressed="false" title="Aktifkan tema gelap">

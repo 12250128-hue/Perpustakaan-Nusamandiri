@@ -44,9 +44,15 @@ class LaporanPeminjamanExport implements FromQuery, WithHeadings, WithMapping, S
     public function map($row): array
     {
         /** @var PinjamDetail $row */
+        $peminjam = $row->pinjam?->namaPeminjam() ?? '-';
+        if ($row->pinjam?->isTamu()) {
+            $identitas = $row->pinjam->labelIdentitas();
+            $peminjam .= $identitas ? " (Tamu - {$identitas})" : ' (Tamu)';
+        }
+
         return [
             $row->no_pinjam,
-            $row->pinjam->anggota->nama ?? '-',
+            $peminjam,
             $row->buku->judul_buku ?? '-',
             $row->pinjam->tgl_pinjam->format('d/m/Y'),
             $row->tgl_kembali?->format('d/m/Y') ?? '-',

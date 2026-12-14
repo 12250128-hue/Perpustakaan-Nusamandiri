@@ -120,6 +120,109 @@ class PengembalianControllerTest extends TestCase
             ->assertRedirect('/');
     }
 
+    public function test_admin_can_filter_returns_by_member_scan_without_matching_other_members_books(): void
+    {
+        $admin = $this->createUser(1, 'admin@example.test');
+        $jokoih = User::create([
+            'nama' => 'Jokoih',
+            'alamat' => 'Jakarta',
+            'email' => 'jokoih@example.test',
+            'password' => Hash::make('password'),
+            'role_id' => 2,
+            'is_active' => true,
+        ]);
+        $prawowo = User::create([
+            'nama' => 'Prawowo',
+            'alamat' => 'Jakarta',
+            'email' => 'prawowo@example.test',
+            'password' => Hash::make('password'),
+            'role_id' => 2,
+            'is_active' => true,
+        ]);
+
+        $category = Kategori::create(['nama_kategori' => 'Teknologi']);
+        $jokoihBook = Buku::create([
+            'judul_buku' => 'Buku Jokoih',
+            'id_kategori' => $category->id,
+            'pengarang' => 'Penulis A',
+            'penerbit' => 'Penerbit A',
+            'tahun_terbit' => 2024,
+            'isbn' => '9780000000001',
+            'stok' => 1,
+            'dipinjam' => 1,
+            'dibooking' => 0,
+            'image' => 'cover-buku/book-default-cover.jpg',
+        ]);
+        $prawowoBook = Buku::create([
+            'judul_buku' => 'Laravel Dasar',
+            'id_kategori' => $category->id,
+            'pengarang' => 'Penulis B',
+            'penerbit' => 'Penerbit B',
+            'tahun_terbit' => 2024,
+            'isbn' => '978602'.$jokoih->id.'000002',
+            'stok' => 1,
+            'dipinjam' => 1,
+            'dibooking' => 0,
+            'image' => 'cover-buku/book-default-cover.jpg',
+        ]);
+
+        $jokoihLoan = Pinjam::create([
+            'no_pinjam' => 'P261123005',
+            'tgl_pinjam' => '2026-11-23 16:08:00',
+            'id_booking' => null,
+            'id_user' => $jokoih->id,
+            'total_denda' => 0,
+            'id_petugas_pinjam' => (string) $admin->id,
+        ]);
+        $jokoihLoan->pinjam_detail()->create([
+            'id_buku' => $jokoihBook->id,
+            'tgl_kembali' => '2026-11-30 16:08:00',
+            'tgl_pengembalian' => null,
+            'status' => 'Pinjam',
+            'denda' => 1000,
+            'lama_pinjam' => 7,
+        ]);
+
+        $prawowoLoan = Pinjam::create([
+            'no_pinjam' => 'P261116004',
+            'tgl_pinjam' => '2026-11-16 13:06:00',
+            'id_booking' => null,
+            'id_user' => $prawowo->id,
+            'total_denda' => 0,
+            'id_petugas_pinjam' => (string) $admin->id,
+        ]);
+        $prawowoLoan->pinjam_detail()->create([
+            'id_buku' => $prawowoBook->id,
+            'tgl_kembali' => '2026-11-23 13:06:00',
+            'tgl_pengembalian' => null,
+            'status' => 'Pinjam',
+            'denda' => 3000,
+            'lama_pinjam' => 7,
+        ]);
+
+        // Scan QR kartu anggota (member_id + q=Jokoih)
+        $response = $this->actingAs($admin)->get(route('admin.transaksi.pengembalian.index', [
+            'member_id' => $jokoih->id,
+            'q' => $jokoih->nama,
+        ]));
+
+        $response->assertOk();
+        $response->assertSee('P261123005');
+        $response->assertSee('Jokoih');
+        $response->assertDontSee('Prawowo');
+        $response->assertDontSee('Laravel Dasar');
+
+        // Scan Barcode 1D kartu anggota (ANG-0000X)
+        $memberCode = 'ANG-'.str_pad((string) $jokoih->id, 5, '0', STR_PAD_LEFT);
+        $barcodeResponse = $this->actingAs($admin)->get(route('admin.transaksi.pengembalian.index', [
+            'q' => $memberCode,
+        ]));
+
+        $barcodeResponse->assertOk();
+        $barcodeResponse->assertSee('P261123005');
+        $barcodeResponse->assertDontSee('Prawowo');
+    }
+
     private function createUser(int $roleId, string $email): User
     {
         return User::create([

@@ -10,7 +10,6 @@
     function updateThemeButton(button, theme) {
         const isDark = theme === 'dark';
         const icon = button.querySelector('i');
-        const label = button.querySelector('[data-theme-label]');
 
         button.setAttribute('aria-pressed', String(isDark));
         button.setAttribute('aria-label', isDark ? 'Aktifkan tema terang' : 'Aktifkan tema gelap');
@@ -18,10 +17,6 @@
 
         if (icon) {
             icon.className = isDark ? 'fas fa-sun' : 'fas fa-moon';
-        }
-
-        if (label) {
-            label.textContent = isDark ? 'Terang' : 'Gelap';
         }
     }
 

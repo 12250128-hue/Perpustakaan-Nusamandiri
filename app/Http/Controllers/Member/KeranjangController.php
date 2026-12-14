@@ -55,6 +55,10 @@ class KeranjangController extends Controller
                 ->lockForUpdate()
                 ->findOrFail($request->user()->id);
 
+            if ($delinquencyMessage = $user->hasOverdueOrUnpaidFine()) {
+                return $delinquencyMessage;
+            }
+
             $book = Buku::query()->lockForUpdate()->findOrFail($buku->id);
             $pendingBookingDetails = $this->pendingBookingDetails($user);
             $borrowedBookIds = $this->borrowedBookIds($user);
@@ -106,6 +110,12 @@ class KeranjangController extends Controller
             $user = User::query()
                 ->lockForUpdate()
                 ->findOrFail($request->user()->id);
+
+            if ($delinquencyMessage = $user->hasOverdueOrUnpaidFine()) {
+                throw ValidationException::withMessages([
+                    'keranjang' => $delinquencyMessage,
+                ]);
+            }
 
             $cartItems = $user->keranjang()
                 ->orderBy('id')

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\ActivityLog;
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Endroid\QrCode\QrCode;
@@ -59,7 +60,9 @@ class UserController extends Controller
         $data['password'] = Hash::make('password');
         $data['is_active'] = 1;
 
-        User::create($data);
+        $createdUser = User::create($data);
+
+        ActivityLog::record('user', 'Tambah User', "Menambahkan user \"{$createdUser->nama}\" ({$createdUser->email}).", $createdUser);
 
         return redirect()->back()->with('success', 'User berhasil ditambahkan!');
     }
@@ -106,6 +109,8 @@ class UserController extends Controller
 
         $user->update($data);
 
+        ActivityLog::record('user', 'Ubah User', "Memperbarui data user \"{$user->nama}\".", $user);
+
         if (isset($oldImagePath) && $oldImagePath !== 'profil-pic/default.jpg') {
             Storage::disk('public')->delete($oldImagePath);
         }
@@ -126,6 +131,8 @@ class UserController extends Controller
             'password' => Hash::make($temporaryPassword),
         ]);
 
+        ActivityLog::record('user', 'Reset Password', "Mereset password user \"{$user->nama}\".", $user);
+
         return redirect()->route('admin.master.user.index')
             ->with('success', 'Password sementara untuk '.$user->nama.': '.$temporaryPassword);
     }
@@ -135,7 +142,10 @@ class UserController extends Controller
         if ($user->image && $user->image !== 'profil-pic/default.jpg') {
             Storage::disk('public')->delete($user->image);
         }
+        $deletedName = $user->nama;
         $user->delete();
+
+        ActivityLog::record('user', 'Hapus User', "Menghapus user \"{$deletedName}\".");
 
         return redirect()->back()->with('success', 'User berhasil dihapus.');
     }

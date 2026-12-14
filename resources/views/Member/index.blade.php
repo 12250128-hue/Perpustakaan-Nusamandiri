@@ -1,6 +1,7 @@
 @extends('Member.Layout.main')
 
 @section('title', 'Katalog Buku')
+@section('body_class', 'catalog-illustrated-page')
 @section('content')
     <main class="container pt-4">
         <form method="GET" action="{{ route('member.index') }}" class="catalog-search-panel mb-4">
@@ -141,7 +142,9 @@
             @endforelse
         </div>
 
-        {{ $buku->links() }}
+        <div class="d-flex justify-content-center mt-2 mb-4">
+            {{ $buku->links() }}
+        </div>
     </main>
 
     @auth

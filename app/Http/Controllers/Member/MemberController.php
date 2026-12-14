@@ -7,11 +7,15 @@ use App\Models\Buku;
 use App\Models\ChatMessage;
 use App\Models\Kategori;
 use App\Models\PinjamDetail;
+use App\Models\ReservasiBuku;
 use App\Models\Ulasan;
 use App\Models\Wishlist;
+use App\Services\QrCodeService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -96,6 +100,7 @@ class MemberController extends Controller
         $canReview = false;
         $userReview = null;
         $isWishlisted = false;
+        $userReservation = null;
 
         if ($user) {
             $canReview = PinjamDetail::query()
@@ -113,14 +118,46 @@ class MemberController extends Controller
                 ->where('user_id', $user->id)
                 ->where('buku_id', $buku->id)
                 ->exists();
+
+            $userReservation = ReservasiBuku::query()
+                ->where('user_id', $user->id)
+                ->where('buku_id', $buku->id)
+                ->whereIn('status', ['menunggu', 'siap_diambil'])
+                ->first();
         }
 
-        return view('Member.detail-buku', compact('buku', 'canReview', 'userReview', 'isWishlisted'));
+        return view('Member.detail-buku', compact('buku', 'canReview', 'userReview', 'isWishlisted', 'userReservation'));
     }
 
-    public function tampilProfil(): View
+    public function bacaEbook(Buku $buku): View
     {
-        return view('Member.profil');
+        abort_unless((bool) $buku->file_ebook, 404);
+        $buku->load('kategori');
+
+        return view('Member.baca-ebook', compact('buku'));
+    }
+
+    public function tampilProfil(Request $request, QrCodeService $qrCodeService): View
+    {
+        $user = $request->user();
+        $memberCode = 'ANG-'.str_pad((string) $user->id, 5, '0', STR_PAD_LEFT);
+        $qrBase64 = $qrCodeService->generateQrPngBase64($user->id.'|'.$user->nama, 180);
+        $barcode1dBase64 = $qrCodeService->generateBarcode1dBase64($memberCode, 2, 36);
+
+        return view('Member.profil', compact('memberCode', 'qrBase64', 'barcode1dBase64'));
+    }
+
+    public function kartuQr(Request $request, QrCodeService $qrCodeService): Response
+    {
+        $user = $request->user();
+        $memberCode = 'ANG-'.str_pad((string) $user->id, 5, '0', STR_PAD_LEFT);
+        $barcode1dBase64 = $qrCodeService->generateBarcode1dBase64($memberCode);
+        $qrBase64 = $qrCodeService->generateQrPngBase64($user->id.'|'.$user->nama, 90);
+
+        $pdf = Pdf::loadView('admin.user.kartu', compact('user', 'barcode1dBase64', 'qrBase64', 'memberCode'))
+            ->setPaper([0, 0, 243, 153]);
+
+        return $pdf->stream("kartu-anggota-{$user->id}.pdf");
     }
 
     public function updateProfil(Request $request): RedirectResponse

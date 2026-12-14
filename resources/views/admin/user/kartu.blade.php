@@ -143,8 +143,10 @@
             <td class="left-col">
                 @if ($user->image && file_exists(storage_path('app/public/' . $user->image)))
                     <img class="avatar-img" src="{{ storage_path('app/public/' . $user->image) }}" alt="Foto">
+                @elseif (file_exists(storage_path('app/public/profil-pic/default.jpg')))
+                    <img class="avatar-img" src="{{ storage_path('app/public/profil-pic/default.jpg') }}" alt="Foto">
                 @else
-                    <img class="avatar-img" src="{{ public_path('assets/dist/img/user2-160x160.jpg') }}" alt="Foto">
+                    <img class="avatar-img" src="{{ public_path('assets/dist/img/default-avatar.png') }}" alt="Foto">
                 @endif
                 <img class="lib-logo" src="{{ public_path('assets/dist/img/logo-setara-nusa.png') }}" alt="Logo">
                 <div class="lib-brand">Perpustakaan<br><span style="white-space: nowrap;">Setara Nusa</span></div>

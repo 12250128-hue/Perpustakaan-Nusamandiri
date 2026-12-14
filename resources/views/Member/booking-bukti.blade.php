@@ -19,6 +19,15 @@
             <div class="card-body">
                 <h2 class="receipt-title">Data Booking</h2>
 
+                @isset($qrBase64)
+                    <div class="text-center mb-4">
+                        <div class="d-inline-block p-2 bg-white border rounded">
+                            <img src="data:image/png;base64,{{ $qrBase64 }}" alt="QR Code Verifikasi Booking" style="width: 120px; height: 120px;">
+                        </div>
+                        <div class="small text-muted mt-1">Tunjukkan QR Code ini ke petugas untuk verifikasi pengambilan buku.</div>
+                    </div>
+                @endisset
+
                 <div class="table-responsive receipt-summary-wrap">
                     <table class="table table-bordered receipt-summary">
                         <thead>

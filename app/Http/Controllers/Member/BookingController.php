@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Member;
 
 use App\Http\Controllers\Controller;
 use App\Models\Booking;
+use App\Services\QrCodeService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -23,18 +24,20 @@ class BookingController extends Controller
         return view('Member.booking', compact('bookings'));
     }
 
-    public function show(Request $request, Booking $booking): View
+    public function show(Request $request, Booking $booking, QrCodeService $qrCodeService): View
     {
         $booking = $this->bookingForMember($request, $booking);
+        $qrBase64 = $qrCodeService->generateQrPngBase64('BOOKING|'.$booking->id_booking, 140);
 
-        return view('Member.booking-bukti', compact('booking'));
+        return view('Member.booking-bukti', compact('booking', 'qrBase64'));
     }
 
-    public function pdf(Request $request, Booking $booking): Response
+    public function pdf(Request $request, Booking $booking, QrCodeService $qrCodeService): Response
     {
         $booking = $this->bookingForMember($request, $booking);
+        $qrBase64 = $qrCodeService->generateQrPngBase64('BOOKING|'.$booking->id_booking, 120);
 
-        return Pdf::loadView('Member.booking-pdf', compact('booking'))
+        return Pdf::loadView('Member.booking-pdf', compact('booking', 'qrBase64'))
             ->setPaper('a4')
             ->download('bukti-booking-'.$booking->id_booking.'.pdf');
     }

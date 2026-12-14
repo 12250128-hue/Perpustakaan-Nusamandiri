@@ -14,6 +14,13 @@
 
                     <form method="POST" action="{{ route('admin.transaksi.walkin.store') }}">
                         @csrf
+                        @php
+                            $defaultTipe = old('tipe_peminjam', $selectedGuestVisit ? 'tamu' : 'member');
+                            $defaultBukuTamuId = old('buku_tamu_id', $selectedGuestVisit?->id);
+                            $defaultNamaTamu = old('nama_tamu', $selectedGuestVisit?->nama_tamu);
+                            $defaultInstitusiTamu = old('institusi_tamu', $selectedGuestVisit?->institusi);
+                            $defaultAsalWilayah = old('asal_wilayah', 'dalam_wilayah');
+                        @endphp
                         <div class="card-body">
                             @if ($errors->any())
                                 <div class="alert alert-danger alert-dismissible fade show">
@@ -26,8 +33,27 @@
                                 </div>
                             @endif
 
-                            {{-- Pilih Anggota --}}
+                            {{-- Pilih Tipe Peminjam --}}
                             <div class="form-group">
+                                <label class="font-weight-bold d-block">
+                                    <i class="fas fa-user-tag text-primary mr-1"></i> Tipe Peminjam <span class="text-danger">*</span>
+                                </label>
+                                <div class="btn-group btn-group-toggle w-100" data-toggle="buttons">
+                                    <label class="btn btn-outline-primary flex-fill {{ $defaultTipe === 'member' ? 'active' : '' }}">
+                                        <input type="radio" name="tipe_peminjam" id="walkin_tipe_member" value="member"
+                                            {{ $defaultTipe === 'member' ? 'checked' : '' }} autocomplete="off">
+                                        Anggota Perpustakaan
+                                    </label>
+                                    <label class="btn btn-outline-primary flex-fill {{ $defaultTipe === 'tamu' ? 'active' : '' }}">
+                                        <input type="radio" name="tipe_peminjam" id="walkin_tipe_tamu" value="tamu"
+                                            {{ $defaultTipe === 'tamu' ? 'checked' : '' }} autocomplete="off">
+                                        User Tamu / Non-Member
+                                    </label>
+                                </div>
+                            </div>
+
+                            {{-- Pilih Anggota --}}
+                            <div class="form-group" id="group_walkin_member">
                                 <div class="d-flex justify-content-between align-items-center mb-1">
                                     <label for="user_id" class="mb-0">
                                         <i class="fas fa-user text-primary mr-1"></i> Anggota Peminjam <span class="text-danger">*</span>
@@ -36,7 +62,7 @@
                                         <i class="fas fa-qrcode mr-1"></i> Scan Kartu Anggota
                                     </button>
                                 </div>
-                                <select id="user_id" name="user_id" class="form-control select2" required style="width: 100%;">
+                                <select id="user_id" name="user_id" class="form-control select2" style="width: 100%;">
                                     <option value="">-- Pilih Anggota Perpustakaan --</option>
                                     @foreach ($members as $m)
                                         <option value="{{ $m->id }}" {{ old('user_id') == $m->id ? 'selected' : '' }}>
@@ -45,6 +71,79 @@
                                     @endforeach
                                 </select>
                                 <small class="form-text text-muted">Maksimal peminjaman bersamaan untuk tiap anggota adalah <strong>{{ $maksBuku }} buku</strong>.</small>
+                            </div>
+
+                            {{-- Form Data User Tamu --}}
+                            <div id="group_walkin_tamu" class="border rounded p-3 mb-3" style="display: none;">
+                                <div class="form-group">
+                                    <label for="buku_tamu_id">
+                                        <i class="fas fa-address-book text-info mr-1"></i> Ambil dari Riwayat Buku Tamu (Opsional)
+                                    </label>
+                                    <select id="buku_tamu_id" name="buku_tamu_id" class="form-control">
+                                        <option value="">-- Catat Tamu Baru / Pilih dari Buku Tamu --</option>
+                                        @foreach ($guestVisits as $visit)
+                                            <option value="{{ $visit->id }}"
+                                                data-nama="{{ $visit->nama_tamu }}"
+                                                data-institusi="{{ $visit->institusi }}"
+                                                {{ (string) $defaultBukuTamuId === (string) $visit->id ? 'selected' : '' }}>
+                                                {{ $visit->created_at?->format('d/m/Y H:i') }} WIB — {{ $visit->nama_tamu }} ({{ $visit->institusi ?: 'Umum' }})
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <small class="form-text text-muted">Jika tamu sudah mengisi Buku Tamu, pilih di sini agar log kunjungan dan peminjamannya terhubung.</small>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 form-group">
+                                        <label for="nama_tamu">Nama Lengkap Tamu <span class="text-danger">*</span></label>
+                                        <input type="text" id="nama_tamu" name="nama_tamu" class="form-control"
+                                            placeholder="Masukkan nama lengkap tamu" value="{{ $defaultNamaTamu }}">
+                                    </div>
+                                    <div class="col-md-6 form-group">
+                                        <label for="institusi_tamu">Asal Instansi / Sekolah / Alamat</label>
+                                        <input type="text" id="institusi_tamu" name="institusi_tamu" class="form-control"
+                                            placeholder="Contoh: SMA 1 / Luar Wilayah Setara Nusa" value="{{ $defaultInstitusiTamu }}">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="asal_wilayah">Asal Wilayah <span class="text-danger">*</span></label>
+                                    <select id="asal_wilayah" name="asal_wilayah" class="form-control">
+                                        <option value="dalam_wilayah" {{ $defaultAsalWilayah === 'dalam_wilayah' ? 'selected' : '' }}>
+                                            Dalam Wilayah Setara Nusa
+                                        </option>
+                                        <option value="luar_wilayah" {{ $defaultAsalWilayah === 'luar_wilayah' ? 'selected' : '' }}>
+                                            Luar Wilayah Setara Nusa
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div id="identityRequirementNotice" class="alert alert-info py-2 px-3 small mb-3">
+                                    <i class="fas fa-id-card mr-1"></i>
+                                    <span id="identityRequirementText">
+                                        Pencatatan NIK (KTP) atau NIM/NIS (Kartu Pelajar) bersifat opsional untuk durasi pinjam &le; 2 hari atau tamu dalam wilayah, dan <strong>wajib diisi</strong> jika tamu dari <strong>Luar Wilayah Setara Nusa</strong> meminjam <strong>lebih dari 2 hari</strong>.
+                                    </span>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-5 form-group mb-md-0">
+                                        <label for="jenis_identitas">
+                                            Jenis Identitas <span id="identityRequiredMark1" class="text-danger d-none">*</span>
+                                        </label>
+                                        <select id="jenis_identitas" name="jenis_identitas" class="form-control">
+                                            <option value="">-- Pilih Identitas --</option>
+                                            <option value="ktp" {{ old('jenis_identitas') === 'ktp' ? 'selected' : '' }}>KTP (NIK)</option>
+                                            <option value="kartu_pelajar" {{ old('jenis_identitas') === 'kartu_pelajar' ? 'selected' : '' }}>Kartu Pelajar / Mahasiswa (NIM/NIS)</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-7 form-group mb-0">
+                                        <label for="nomor_identitas">
+                                            Nomor Identitas (NIK / NIM) <span id="identityRequiredMark2" class="text-danger d-none">*</span>
+                                        </label>
+                                        <input type="text" id="nomor_identitas" name="nomor_identitas" class="form-control"
+                                            placeholder="Masukkan NIK KTP atau NIM/NIS Kartu Pelajar" value="{{ old('nomor_identitas') }}">
+                                    </div>
+                                </div>
                             </div>
 
                             {{-- Pilih Buku --}}
@@ -141,6 +240,61 @@
     <script>
         let walkinMemberScanner = null;
         let walkinBookScanner = null;
+
+        function syncWalkinBorrowerUI() {
+            let tipe = $('input[name="tipe_peminjam"]:checked').val() || 'member';
+            let isTamu = tipe === 'tamu';
+
+            $('#group_walkin_member').toggle(!isTamu);
+            $('#group_walkin_tamu').toggle(isTamu);
+            $('#user_id').prop('required', !isTamu);
+            $('#nama_tamu').prop('required', isTamu);
+            $('#asal_wilayah').prop('required', isTamu);
+
+            let lamaPinjam = parseInt($('#lama_pinjam').val() || '0', 10);
+            let asalWilayah = $('#asal_wilayah').val();
+            let wajibIdentitas = isTamu && lamaPinjam > 2 && asalWilayah === 'luar_wilayah';
+
+            $('#jenis_identitas').prop('required', wajibIdentitas);
+            $('#nomor_identitas').prop('required', wajibIdentitas);
+            $('#identityRequiredMark1, #identityRequiredMark2').toggleClass('d-none', !wajibIdentitas);
+
+            if (wajibIdentitas) {
+                $('#identityRequirementNotice')
+                    .removeClass('alert-info')
+                    .addClass('alert-warning');
+                $('#identityRequirementText').html(
+                    '<strong>Wajib Identitas:</strong> Durasi pinjam <strong>&gt; 2 hari</strong> untuk tamu dari <strong>Luar Wilayah Setara Nusa</strong> wajib mencatat <strong>NIK (KTP)</strong> atau <strong>NIM/NIS (Kartu Pelajar)</strong>.'
+                );
+            } else {
+                $('#identityRequirementNotice')
+                    .removeClass('alert-warning')
+                    .addClass('alert-info');
+                $('#identityRequirementText').html(
+                    'Pencatatan NIK (KTP) atau NIM/NIS (Kartu Pelajar) bersifat opsional untuk durasi pinjam &le; 2 hari atau tamu dalam wilayah, dan <strong>wajib diisi</strong> jika tamu dari <strong>Luar Wilayah Setara Nusa</strong> meminjam <strong>lebih dari 2 hari</strong>.'
+                );
+            }
+        }
+
+        $('input[name="tipe_peminjam"]').on('change', syncWalkinBorrowerUI);
+        $('#lama_pinjam, #asal_wilayah').on('input change', syncWalkinBorrowerUI);
+
+        $('#buku_tamu_id').on('change', function () {
+            let selected = $(this).find('option:selected');
+            let nama = selected.data('nama');
+            let institusi = selected.data('institusi');
+
+            if (nama) {
+                $('#nama_tamu').val(nama);
+                if (institusi) {
+                    $('#institusi_tamu').val(institusi);
+                }
+            }
+        });
+
+        $(document).ready(function () {
+            syncWalkinBorrowerUI();
+        });
 
         // Scanner Kartu Anggota
         $('#scannerWalkinMemberModal').on('shown.bs.modal', function () {

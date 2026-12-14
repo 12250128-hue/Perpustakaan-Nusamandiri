@@ -66,7 +66,12 @@
                 <tr>
                     <td>{{ $i + 1 }}</td>
                     <td>{{ $detail->no_pinjam }}</td>
-                    <td>{{ $detail->pinjam->anggota->nama ?? '-' }}</td>
+                    <td>
+                        {{ $detail->pinjam?->namaPeminjam() ?? '-' }}
+                        @if ($detail->pinjam?->isTamu())
+                            <br><small style="color:#666;">Tamu{{ $detail->pinjam->labelIdentitas() ? ' — '.$detail->pinjam->labelIdentitas() : '' }}</small>
+                        @endif
+                    </td>
                     <td>{{ $detail->buku->judul_buku ?? '-' }}</td>
                     <td>{{ $detail->pinjam->tgl_pinjam->format('d/m/Y') }}</td>
                     <td>{{ $detail->tgl_kembali?->format('d/m/Y') ?? '-' }}</td>

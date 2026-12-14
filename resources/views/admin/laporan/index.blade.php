@@ -54,7 +54,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 d-flex align-items-center justify-content-end gap-2">
+            <div class="col-md-6 d-flex flex-wrap align-items-center justify-content-end" style="gap: 8px;">
                 <a href="{{ route('admin.transaksi.laporan.pdf', request()->query()) }}"
                     target="_blank" class="btn btn-danger">
                     <i class="fas fa-file-pdf"></i> Export PDF
@@ -62,6 +62,10 @@
                 <a href="{{ route('admin.transaksi.laporan.excel', request()->query()) }}"
                     class="btn btn-success">
                     <i class="fas fa-file-excel"></i> Export Excel
+                </a>
+                <a href="{{ route('admin.transaksi.laporan.csv', request()->query()) }}"
+                    class="btn btn-info">
+                    <i class="fas fa-file-csv"></i> Export CSV
                 </a>
             </div>
         </div>
@@ -90,7 +94,17 @@
                             <tr>
                                 <td>{{ $data->firstItem() + $loop->index }}</td>
                                 <td>{{ $detail->no_pinjam }}</td>
-                                <td>{{ $detail->pinjam->anggota->nama ?? '-' }}</td>
+                                <td>
+                                    {{ $detail->pinjam?->namaPeminjam() ?? '-' }}
+                                    @if ($detail->pinjam?->isTamu())
+                                        <div>
+                                            <span class="badge badge-secondary">Tamu</span>
+                                            @if ($detail->pinjam->labelIdentitas())
+                                                <small class="text-muted d-block">{{ $detail->pinjam->labelIdentitas() }}</small>
+                                            @endif
+                                        </div>
+                                    @endif
+                                </td>
                                 <td>{{ $detail->buku->judul_buku ?? '-' }}</td>
                                 <td>{{ $detail->pinjam->tgl_pinjam->format('d/m/Y') }}</td>
                                 <td>

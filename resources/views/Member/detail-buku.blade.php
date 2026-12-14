@@ -82,10 +82,23 @@
                                         <i class="fas fa-cart-plus mr-1"></i> Tambahkan ke Keranjang Pinjam
                                     </button>
                                 </form>
+                            @elseif (Auth::check() && Auth::user()->role_id === 2)
+                                @if (! empty($userReservation))
+                                    <a href="{{ route('member.reservasi.index') }}" class="btn btn-warning btn-lg shadow-sm">
+                                        <i class="fas fa-clock mr-1"></i> Sudah Dalam Antrean ({{ ucfirst(str_replace('_', ' ', $userReservation->status)) }})
+                                    </a>
+                                @else
+                                    <form method="POST" action="{{ route('member.reservasi.store', $buku) }}" class="d-inline mb-0">
+                                        @csrf
+                                        <button type="submit" class="btn btn-warning btn-lg shadow-sm">
+                                            <i class="fas fa-bell mr-1"></i> Antre / Reservasi Buku
+                                        </button>
+                                    </form>
+                                @endif
                             @endif
 
                             @if ($buku->file_ebook)
-                                <a href="{{ asset('storage/' . $buku->file_ebook) }}" target="_blank" class="btn btn-info btn-lg shadow-sm">
+                                <a href="{{ route('member.ebook', $buku) }}" class="btn btn-info btn-lg shadow-sm">
                                     <i class="fas fa-book-reader mr-1"></i> Baca E-Book Digital (PDF)
                                 </a>
                             @endif

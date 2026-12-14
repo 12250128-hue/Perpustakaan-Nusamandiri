@@ -44,6 +44,17 @@ class LaporanController extends Controller
         return Excel::download(new LaporanPeminjamanExport($filters), 'laporan-peminjaman.xlsx');
     }
 
+    public function exportCsv(Request $request): BinaryFileResponse|StreamedResponse
+    {
+        $filters = $this->validatedFilters($request);
+
+        return Excel::download(
+            new LaporanPeminjamanExport($filters),
+            'laporan-peminjaman.csv',
+            \Maatwebsite\Excel\Excel::CSV,
+        );
+    }
+
     /**
      * @return array{tgl_mulai: string|null, tgl_akhir: string|null, status: string|null}
      */
